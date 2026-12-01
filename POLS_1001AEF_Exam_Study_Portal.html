@@ -1,0 +1,3443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLS 1001AEF Exam Study Portal</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --emerald: #10b981;
+    --emerald-soft: #ecfdf5;
+    --rose: #ef4444;
+    --rose-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Translation Visibility Control */
+  body.hide-zh .zh {
+    display: none !important;
+  }
+
+  .zh {
+    color: #b45309;
+    font-weight: 500;
+  }
+
+  /* Top Navigation Bar */
+  header.topbar {
+    background-color: var(--navy);
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .topbar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0.4rem;
+    background: var(--navy-light);
+    padding: 0.3rem;
+    border-radius: 10px;
+  }
+
+  .nav-tab {
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-tab:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+  }
+
+  /* Toggle Switch */
+  .zh-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--navy-light);
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #334155;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .zh-toggle-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #475569;
+    transition: 0.25s;
+    border-radius: 999px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.25s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--emerald);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(18px);
+  }
+
+  /* Main Container */
+  main.container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .section-view {
+    display: none;
+  }
+
+  .section-view.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =========================================================
+     SECTION 1: STUDY NOTES
+     ========================================================= */
+  .notes-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .notes-sidebar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 82px;
+  }
+
+  .search-box {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 0.6rem 0.85rem 0.6rem 2.2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--primary);
+    background: #fff;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .sidebar-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    padding-left: 0.4rem;
+  }
+
+  .module-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .module-btn {
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+
+  .module-btn:hover {
+    background: var(--bg);
+    border-color: var(--border);
+  }
+
+  .module-btn.active {
+    background: var(--primary-soft);
+    border-color: #bfdbfe;
+    color: var(--primary);
+  }
+
+  .module-btn .mod-num {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 0.1rem;
+  }
+
+  .module-btn .mod-name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .notes-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .module-header {
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .module-tag {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  .module-header h2 {
+    font-size: 1.5rem;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .note-block {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .note-block h3 {
+    font-size: 1.12rem;
+    color: var(--navy);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .note-block h3::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .note-block p {
+    margin-bottom: 0.65rem;
+    font-size: 0.95rem;
+  }
+
+  .note-block ul, .note-block ol {
+    padding-left: 1.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .note-block li {
+    margin-bottom: 0.4rem;
+    font-size: 0.94rem;
+  }
+
+  .chain-box {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0.75rem 0;
+    font-size: 0.92rem;
+  }
+
+  .callout-box {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+    font-size: 0.92rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0.85rem 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 0.65rem 0.85rem;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  mark.hl {
+    background: #fef08a;
+    color: #0f172a;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* =========================================================
+     SECTION 2: PRACTICE QUIZ
+     ========================================================= */
+  .quiz-controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    flex: 1;
+  }
+
+  .control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 200px;
+  }
+
+  .control-item label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  select.form-select {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+  }
+
+  select.form-select:focus {
+    border-color: var(--primary);
+  }
+
+  .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .score-pill {
+    background: var(--navy);
+    color: #fff;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .score-pill span {
+    color: #34d399;
+  }
+
+  .btn {
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn:hover {
+    background: var(--bg);
+    border-color: #cbd5e1;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-active-filter {
+    background: var(--rose-soft);
+    color: var(--rose);
+    border-color: #fecaca;
+  }
+
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .q-counter {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .badges {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .topic-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+  }
+
+  .diff-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+  }
+
+  .diff-Easy {
+    background: var(--emerald-soft);
+    color: #047857;
+  }
+
+  .diff-Medium {
+    background: var(--amber-soft);
+    color: #b45309;
+  }
+
+  .diff-Hard {
+    background: var(--rose-soft);
+    color: #be123c;
+  }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.9rem 1.1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    font-weight: 700;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+
+  .option-btn.correct {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+    color: #064e3b;
+  }
+
+  .option-btn.correct .opt-letter {
+    background: var(--emerald);
+    color: #fff;
+    border-color: var(--emerald);
+  }
+
+  .option-btn.incorrect {
+    border-color: var(--rose);
+    background: var(--rose-soft);
+    color: #881337;
+  }
+
+  .option-btn.incorrect .opt-letter {
+    background: var(--rose);
+    color: #fff;
+    border-color: var(--rose);
+  }
+
+  .explanation-card {
+    margin-top: 1.25rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary);
+    background: #f1f5f9;
+    display: none;
+  }
+
+  .explanation-card.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .explanation-card.is-correct {
+    border-left-color: var(--emerald);
+    background: var(--emerald-soft);
+  }
+
+  .explanation-card.is-wrong {
+    border-left-color: var(--rose);
+    background: var(--rose-soft);
+  }
+
+  .exp-header {
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .exp-body {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .exp-zh {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed rgba(0, 0, 0, 0.12);
+    font-size: 0.9rem;
+  }
+
+  .quiz-nav-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* =========================================================
+     SECTION 3: CONCEPT FLASHCARDS
+     ========================================================= */
+  .fc-controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .fc-stats {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .stat-chip {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .stat-chip.mastered {
+    background: var(--emerald-soft);
+    color: #047857;
+    border-color: #a7f3d0;
+  }
+
+  .fc-stage {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .flashcard-scene {
+    width: 100%;
+    height: 390px;
+    perspective: 1200px;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+  }
+
+  .flashcard-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flashcard-scene.is-flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 1.75rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .flashcard-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-top: 5px solid var(--primary);
+  }
+
+  .fc-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .fc-card-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+    padding: 0.75rem 0;
+  }
+
+  .flashcard-back .fc-card-center {
+    align-items: flex-start;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  .fc-term-en {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+
+  .fc-term-zh {
+    font-size: 1.15rem;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+  }
+
+  .fc-back-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 0.65rem;
+  }
+
+  .fc-def-en {
+    font-size: 1.03rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .fc-def-zh {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    width: 100%;
+  }
+
+  .fc-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.65rem;
+  }
+
+  .fc-buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+  }
+
+  .btn-mastered {
+    background: var(--emerald-soft);
+    color: #047857;
+    border-color: #6ee7b7;
+  }
+
+  .btn-mastered:hover {
+    background: #d1fae5;
+  }
+
+  .btn-review {
+    background: var(--amber-soft);
+    color: #b45309;
+    border-color: #fcd34d;
+  }
+
+  .btn-review:hover {
+    background: #fef3c7;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .notes-layout {
+      grid-template-columns: 1fr;
+    }
+    .notes-sidebar {
+      position: static;
+    }
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .nav-tabs {
+      justify-content: space-between;
+    }
+    .nav-tab {
+      flex: 1;
+      justify-content: center;
+      padding: 0.5rem 0.5rem;
+      font-size: 0.82rem;
+    }
+    .zh-toggle-wrap {
+      justify-content: center;
+    }
+    .notes-content {
+      padding: 1.25rem;
+    }
+    .flashcard-scene {
+      height: 430px;
+    }
+    .flashcard-face {
+      padding: 1.25rem;
+    }
+    .fc-term-en {
+      font-size: 1.35rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">POLS 1001AEF</span>
+      <h1>Exam Study Portal <span class="zh" style="color:#fde68a; font-size:0.95rem;">政治學溫習平台</span></h1>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="notes" role="tab" aria-selected="true">
+        📖 Study Notes <span class="zh" style="color:inherit; font-size:0.8rem;">筆記</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false">
+        ✍️ Practice Quiz <span class="zh" style="color:inherit; font-size:0.8rem;">選擇題</span>
+      </button>
+      <button class="nav-tab" data-tab="flashcards" role="tab" aria-selected="false">
+        🗂️ Flashcards <span class="zh" style="color:inherit; font-size:0.8rem;">翻卡</span>
+      </button>
+    </nav>
+
+    <label class="zh-toggle-wrap" title="Toggle Traditional Chinese Translations">
+      <span class="zh-toggle-label">顯示中文翻譯</span>
+      <span class="switch">
+        <input type="checkbox" id="globalZhToggle" checked>
+        <span class="slider"></span>
+      </span>
+    </label>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- =========================================================
+       SECTION 1: STUDY NOTES
+       ========================================================= -->
+  <section id="view-notes" class="section-view active">
+    <div class="notes-layout">
+      <aside class="notes-sidebar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="notesSearchInput" placeholder="Search notes / 搜尋筆記關鍵字...">
+        </div>
+        <div class="sidebar-title">7 Lecture Modules <span class="zh">(七大課題)</span></div>
+        <div class="module-list" id="moduleList"></div>
+      </aside>
+      <article class="notes-content" id="notesContent"></article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: PRACTICE QUIZ
+       ========================================================= -->
+  <section id="view-quiz" class="section-view">
+    <div class="quiz-controls">
+      <div class="filter-group">
+        <div class="control-item">
+          <label for="quizTopicFilter">Select Topic <span class="zh">(選擇溫習課題)</span></label>
+          <select id="quizTopicFilter" class="form-select">
+            <option value="all">All Topics (全部課題 — 42 Questions)</option>
+          </select>
+        </div>
+        <div class="control-item">
+          <label for="quizDiffFilter">Select Difficulty <span class="zh">(選擇難度)</span></label>
+          <select id="quizDiffFilter" class="form-select">
+            <option value="all">All Levels (全部難度)</option>
+            <option value="Easy">Easy (簡單)</option>
+            <option value="Medium">Medium (中等)</option>
+            <option value="Hard">Hard (困難)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quiz-actions">
+        <div class="score-pill">Score: <span id="quizScore">0</span> / <span id="quizAttempted">0</span></div>
+        <button class="btn" id="btnReviewMissed">Review Missed (<span id="missedCount">0</span>)</button>
+        <button class="btn" id="btnShuffleQuiz">🔀 Shuffle</button>
+        <button class="btn" id="btnResetQuiz">↺ Reset</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: CONCEPT FLASHCARDS
+       ========================================================= -->
+  <section id="view-flashcards" class="section-view">
+    <div class="fc-controls">
+      <div class="filter-group">
+        <div class="control-item">
+          <label for="fcTopicFilter">Topic Filter <span class="zh">(選擇課題)</span></label>
+          <select id="fcTopicFilter" class="form-select">
+            <option value="all">All Topics (全部課題 — 56 Cards)</option>
+          </select>
+        </div>
+        <div class="control-item">
+          <label for="fcModeFilter">Card Mode <span class="zh">(顯示模式)</span></label>
+          <select id="fcModeFilter" class="form-select">
+            <option value="all">All Cards (全部卡片)</option>
+            <option value="unmastered">Need Review Only (僅顯示未掌握)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fc-stats">
+        <span class="stat-chip mastered">✓ Mastered: <strong id="fcMasteredCount">0</strong></span>
+        <span class="stat-chip">↺ Need Review: <strong id="fcReviewCount">56</strong></span>
+        <button class="btn" id="btnQuickZh">🌐 Toggle 中文</button>
+      </div>
+    </div>
+
+    <div id="flashcardStage" class="fc-stage"></div>
+  </section>
+
+</main>
+
+<script>
+// =========================================================================
+// DATA: 7 LECTURE MODULES (VERBATIM CONTENT & KEY TERM TRANSLATIONS)
+// =========================================================================
+const MODULES = [
+  {
+    id: 1,
+    code: "Module 1 (#6)",
+    title: "The Executive, Legislature, and Bureaucracy",
+    zhTitle: "行政、立法與官僚機構",
+    sections: [
+      {
+        heading: "Core Analytical Question & Three Questions",
+        zhHeading: "核心分析問題與三個基本提問",
+        html: `
+          <p><strong>Government is not a single actor:</strong> political leaders set priorities, legislatures authorise and scrutinise, and bureaucracies translate general rules into practical outcomes.</p>
+          <ul>
+            <li><strong>Question 1:</strong> Who possesses formal authority <span class="zh">(正式權威)</span>?</li>
+            <li><strong>Question 2:</strong> Who possesses information and implementation capacity <span class="zh">(資訊與執行能力)</span>?</li>
+            <li><strong>Question 3:</strong> Who can hold decision-makers accountable <span class="zh">(問責)</span>?</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Everyday Politics & Comparative Examples",
+        zhHeading: "日常生活中的政治與比較例子",
+        html: `
+          <p>Everyday public issues include MTR/bus fares, cross-boundary transport, university funding/admission, student visas, public housing, food-safety, cybersecurity, minimum-wage, and typhoon warnings.</p>
+          <p><strong>Core definition:</strong> Politics concerns collectively binding decisions about benefits, costs, rights and obligations (<em>"who benefits, who pays and who decides?"</em>).</p>
+          <ul>
+            <li><strong>Hong Kong:</strong> Public-transport subsidies.</li>
+            <li><strong>Chinese Mainland:</strong> University admission, household registration <span class="zh">(戶籍制度)</span>, social insurance, platform regulation.</li>
+            <li><strong>United Kingdom:</strong> London's congestion charge.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Institutions, Actors & Path Dependence",
+        zhHeading: "制度、行動者與路徑依賴",
+        html: `
+          <ul>
+            <li><strong>Institution <span class="zh">(制度)</span>:</strong> The structure — formal and informal rules shaping incentives and constraints.</li>
+            <li><strong>Actors <span class="zh">(行動者)</span>:</strong> People and organisations operating within and around that structure.</li>
+            <li><strong>Formal institutions <span class="zh">(正式制度)</span>:</strong> Constitutions, laws, standing orders, official procedures.</li>
+            <li><strong>Informal institutions <span class="zh">(非正式制度)</span>:</strong> Conventions, established expectations, organisational culture, routine practices.</li>
+            <li><strong>Path dependence <span class="zh">(路徑依賴)</span>:</strong> Earlier institutional choices make later change difficult or costly.</li>
+            <li><strong>Examples:</strong> US presidency; HK Chief Executive & LegCo under the Basic Law; Mainland Party leadership, state institutions, central-local relationships.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "The Executive & Executive Resources",
+        zhHeading: "行政機關與行政資源",
+        html: `
+          <p>The <strong>executive <span class="zh">(行政機關)</span></strong> is the branch directing public administration, developing policy, and implementing law.</p>
+          <p><strong>Responsibilities:</strong> Proposing public policies, preparing the budget, administering public services, enforcing legislation, conducting external relations within constitutional powers, responding to emergencies, coordinating departments.</p>
+          <div class="chain-box">Everyday Example (Student Public-Transport Subsidy — 7 Steps): Identify problem → Collect info → Design subsidy → Estimate financial implications → Seek authority/funding → Implement through departments/operators → Evaluate</div>
+          <ul>
+            <li><strong>Executive Resources:</strong> Agenda power <span class="zh">(議程設定權)</span>, Initiative <span class="zh">(提案主動權)</span>, Information <span class="zh">(資訊優勢)</span>, Coordination <span class="zh">(協調能力)</span>, Implementation control <span class="zh">(執行控制權)</span>, Communication <span class="zh">(溝通動員)</span>.</li>
+            <li><strong>Principal-agent concept <span class="zh">(委託—代理概念)</span>:</strong> Delegation to expert agents creates an information problem for principals (political leaders rely on officials' expertise, making it hard to verify whether policy is implemented exactly as intended).</li>
+            <li><strong>Comparative examples:</strong> UK government introduces most major legislation; US president needs congressional cooperation; HKSAR Government formulates/implements policies, introduces budgets, initiates government legislation.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Different Executive Systems & Hong Kong's Executive-Led System",
+        zhHeading: "不同行政體制與香港行政主導制",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>System Type</th>
+                  <th>Origin / Mandate</th>
+                  <th>Survival / Tenure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Parliamentary <span class="zh">(議會制)</span></strong></td>
+                  <td>Emerges from parliamentary majority or governing coalition</td>
+                  <td>Depends on maintaining legislative confidence</td>
+                </tr>
+                <tr>
+                  <td><strong>Presidential <span class="zh">(總統制)</span></strong></td>
+                  <td>President and legislature have separate mandates</td>
+                  <td>President normally serves a fixed term</td>
+                </tr>
+                <tr>
+                  <td><strong>Semi-presidential <span class="zh">(半總統制)</span></strong></td>
+                  <td>Directly elected president plus prime minister</td>
+                  <td>Prime minister normally depends on legislative confidence</td>
+                </tr>
+                <tr>
+                  <td><strong>Hong Kong executive-led arrangement <span class="zh">(香港行政主導制)</span></strong></td>
+                  <td>Chief Executive selected and appointed according to the Basic Law</td>
+                  <td>Governed by the Basic Law rather than parliamentary confidence</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Key Concepts:</strong> Fusion of powers <span class="zh">(權力融合)</span>, Separation of powers <span class="zh">(權力分立)</span>, Dual legitimacy <span class="zh">(雙重認受性)</span>.</p>
+          <div class="callout-box"><strong>Important Qualification:</strong> "Executive-led" is particularly relevant to HK analysis and should not be treated simply as a universally accepted fourth regime type equivalent to parliamentary, presidential, and semi-presidential government.</div>
+          <ul>
+            <li><strong>Hong Kong's Executive-Led System:</strong> Basic Law Articles 43, 48, 54–56, 60, 62, 64, 73. Chief Executive = head of HKSAR and its Government, accountable to Central People's Government and HKSAR. Includes Chief Secretary for Administration, Financial Secretary, Secretary for Justice, Policy bureaux (develop policy), Government departments (operational implementation), Civil service.</li>
+          </ul>
+          <div class="chain-box">Institutional Interdependence Chain: Political direction → policy design → legal authority → financial approval → departmental implementation → oversight and review (e.g., Transport policy + Audit Commission, Ombudsman, courts)</div>
+        `
+      },
+      {
+        heading: "The Legislature & Policy Process",
+        zhHeading: "立法機關與政策過程",
+        html: `
+          <p>The <strong>legislature <span class="zh">(立法機關)</span></strong> is a representative and deliberative institution making laws and scrutinising government (HK LegCo powers under Basic Law Articles 66 and 73).</p>
+          <ul>
+            <li><strong>Three forms of legislative influence:</strong> Decision-making, Agenda influence, Oversight.</li>
+            <li><strong>Comparative examples:</strong> US Congress, UK Parliament, HK LegCo, Mainland NPC.</li>
+            <li><strong>HK Legal Caution:</strong> Members' bills are subject to <strong>Article 74 of the Basic Law</strong> (restrictions concerning public expenditure, political structure, government operations, and government policies).</li>
+            <li><strong>Why legislatures matter:</strong> Representation, Deliberation, Authorisation, Scrutiny, Legitimation. Institutional conflict between executive and legislature is not necessarily political failure.</li>
+          </ul>
+          <div class="chain-box">Policy Process (Teaching device, rarely linear): Agenda setting → policy formulation → authorisation → implementation → evaluation → revision</div>
+          <ul>
+            <li><strong>Bounded rationality <span class="zh">(有限理性)</span>:</strong> Decision-makers operate with limited information, time, and attention.</li>
+            <li><strong>Multiple streams <span class="zh">(多源流理論)</span>:</strong> Policy change occurs when a problem, a feasible proposal, and a favourable political moment align.</li>
+            <li><strong>Implementation gap <span class="zh">(執行落差)</span>:</strong> Actual results differ from official objectives (e.g., HK municipal solid-waste charging, Mainland environmental/digital-platform policies, European environmental regulations).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "The Bureaucracy, State Capacity & Accountability",
+        zhHeading: "官僚機構、國家能力與問責制",
+        html: `
+          <p><strong>Bureaucracy <span class="zh">(官僚機構)</span>:</strong> Organisations and officials administering public policy (formal hierarchy, specialised responsibilities, written rules, professional officials, organisational continuity, record-keeping, defined authority — Max Weber's ideal-type bureaucracy).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Benefits of Bureaucracy</th><th>Risks of Bureaucracy</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Predictability <span class="zh">(可預測性)</span></td><td>Rigidity <span class="zh">(僵化)</span></td></tr>
+                <tr><td>Equal application of rules <span class="zh">(規則平等適用)</span></td><td>Insensitivity to individual circumstances <span class="zh">(忽視個別情況)</span></td></tr>
+                <tr><td>Expertise <span class="zh">(專業知識)</span></td><td>Technocratic dominance <span class="zh">(技術官僚主導)</span></td></tr>
+                <tr><td>Organisational memory <span class="zh">(組織記憶)</span></td><td>Resistance to change <span class="zh">(抗拒變革)</span></td></tr>
+                <tr><td>Clear responsibility <span class="zh">(權責清晰)</span></td><td>Blame shifting through hierarchy <span class="zh">(層級推卸責任)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>State capacity <span class="zh">(國家能力)</span>:</strong> Ability to formulate decisions, mobilise resources, coordinate organisations, and implement policy across a territory. Three dimensions: <strong>1. Analytical capacity</strong>, <strong>2. Operational capacity</strong>, <strong>3. Political capacity</strong> (Examples: HK typhoon preparedness, Mainland infrastructure/environmental programmes, Estonia digital government).</li>
+            <li><strong>Street-level bureaucracy <span class="zh">(基層官僚)</span> (Michael Lipsky):</strong> Frontline discretion is unavoidable and effectively shapes policy, though it can produce inconsistency.</li>
+            <li><strong>Analytical tensions:</strong> Equality vs equity; Rules vs discretion; Efficiency vs individual consideration; Uniformity vs local responsiveness.</li>
+            <li><strong>Accountability <span class="zh">(問責)</span>:</strong> Forms: Vertical, Horizontal, Administrative, Legal, Social. Two elements: <strong>1. Answerability</strong>, <strong>2. Enforcement</strong>. Timing: <strong>Ex ante controls <span class="zh">(事前控制)</span></strong> vs <strong>Ex post controls <span class="zh">(事後控制)</span></strong> (HK examples: LegCo questions/committees, Audit Commission, Ombudsman, internal disciplinary systems, courts exercising judicial review).</li>
+            <li><strong>Mainland Comparison & Policy Simulation:</strong> Party-state and central-local governance (CCP overall leadership + constitutional state structure). Policy experimentation (pilot programmes before wider application; e.g., July 2025 regulatory talk with food delivery platforms Ele.me, Meituan, JD).</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Actor (Policy Simulation)</th><th>Multidimensional Power / Role</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Executive</strong></td><td>Formal decision authority, agenda setting, coordination</td></tr>
+                <tr><td><strong>Legislature</strong></td><td>Legislative authorisation, budget approval, scrutiny</td></tr>
+                <tr><td><strong>Transport Department</strong></td><td>Technical expertise, implementation capacity</td></tr>
+                <tr><td><strong>Students & Operators</strong></td><td>Local knowledge, compliance, public legitimacy</td></tr>
+                <tr><td><strong>Oversight Body</strong></td><td>Audit, ombudsman review, legal accountability</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 2,
+    code: "Module 2 (#7)",
+    title: "Constitutions, Courts and the Judiciary",
+    zhTitle: "憲法、法院與司法機構",
+    sections: [
+      {
+        heading: "Central Questions & Six Comparative Cases",
+        zhHeading: "核心問題與六個比較案例",
+        html: `
+          <p><strong>Central Questions:</strong> Who can tell the government "no"? How can government be powerful enough to govern, but constrained enough to prevent abuse?</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Case</th><th>Key Ruling & Constitutional Principle</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Case 1 (US, 1974):</strong> <em>United States v. Nixon</em> (Watergate tapes)</td>
+                  <td>Supreme Court ruled 8-0 that <strong>executive privilege <span class="zh">(行政特權)</span></strong> exists but is not absolute; general confidentiality cannot outweigh demonstrated need for evidence in a criminal trial.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case 2 (US, 2020 & 2024):</strong> <em>Trump v. Vance</em> & <em>Trump v. United States</em></td>
+                  <td>2020 (7-2): Article II and Supremacy Clause do not categorically shield a sitting president's private records from state criminal subpoena. 2024 update: Recognized absolute criminal immunity for core constitutional acts, presumptive immunity for other official acts, and no immunity for unofficial acts.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case 3 (Taiwan, 2007):</strong> Chen Shui-bian & Presidential Immunity</td>
+                  <td>Constitution Art. 52; Judicial Yuan Interpretation No. 627 held immunity is temporary procedural protection, not substantive freedom from criminal liability, and does not extend to relatives or other defendants.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case 4 (Hong Kong, 2013):</strong> <em>Kong Yunming v. Director of Social Welfare</em></td>
+                  <td>Court of Final Appeal declared the 7-year CSSA residence requirement unconstitutional under Basic Law Articles 36 & 145, restoring the 1-year requirement.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case 5 (France, 2024):</strong> Sarkozy & "Bismuth" Corruption Case</td>
+                  <td>Constitution Art. 67 distinguishes official acts from temporary immunity during term (no lifelong immunity for post-presidential/private conduct); <em>Cour de cassation</em> (18 Dec 2024) upheld convictions for corruption and influence-peddling.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case 6 (UK, 2019):</strong> Boris Johnson's Prorogation (<em>Miller/Cherry</em>)</td>
+                  <td>Supreme Court unanimously held 5-week prorogation unlawfully frustrated Parliament's constitutional functions without reasonable justification (parliamentary sovereignty & accountability), rendering prorogation legally void.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Lawful Policy Hypothetical:</strong> If a student travel subsidy requires handing over an applicant's entire mobile-phone message history, ask: (1) Legitimate objective? (2) Legal authority? (3) Privacy intrusion justified?</p>
+        `
+      },
+      {
+        heading: "Constitutions, Constitutionalism & Rule of Law",
+        zhHeading: "憲法、憲政主義與法治",
+        html: `
+          <ul>
+            <li><strong>Constitution <span class="zh">(憲法)</span>:</strong> Sets the basic rules of public power (Codified vs Uncodified). Five functions: <strong>1. Authorize</strong>, <strong>2. Organize</strong>, <strong>3. Protect</strong>, <strong>4. Guide</strong>, <strong>5. Legitimize</strong>.</li>
+            <li><strong>Constitutionalism <span class="zh">(憲政主義)</span>:</strong> The principle that public power is effectively constrained by constitutional rules.</li>
+            <li><strong>Separation of Powers & Checks and Balances <span class="zh">(權力分立與制衡)</span>:</strong> Legislature (makes laws, approves spending, scrutinizes), Executive (develops policy, administers), Judiciary (interprets law, decides disputes).</li>
+            <li><strong>Legality, Morality & Legitimacy:</strong> Legality (made under correct legal authority), Morality (ethically justified), Legitimacy (authority accepted/justified).</li>
+            <li><strong>Rule by law <span class="zh">(以法治國)</span> vs Rule of law <span class="zh">(法治)</span>:</strong> Under <em>rule by law</em>, government uses law to direct society; under <em>rule of law</em>, government itself is subject to legal limits (requires legal basis, accessible/predictable rules, fair procedures, independent courts).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Courts, Judicial Review & Judicial Safeguards",
+        zhHeading: "法院、司法覆核與司法保障",
+        html: `
+          <p>Police investigate, Prosecutors bring criminal cases, and Courts decide cases. <strong>Judicial review <span class="zh">(司法覆核)</span></strong> checks legality, rationality, and procedural propriety (<em>"Is this lawful?" ≠ "Is this the best policy?"</em>).</p>
+          <ul>
+            <li><strong>Law Society of HK Judicial Review Framework:</strong>
+              <ul>
+                <li><strong>Grounds:</strong> Breach of natural justice <span class="zh">(違反自然公正原則)</span>, irrationality <span class="zh">(不合理)</span>, error of law <span class="zh">(法律錯誤)</span>, failure to take into account relevant material.</li>
+                <li><strong>Time limit:</strong> Within 3 months of when grounds first arose.</li>
+                <li><strong>Two-stage process:</strong> Stage 1: Leave (permission) & Standing to sue <span class="zh">(起訴資格)</span> (<em>"reasonably arguable case with realistic prospect of success"</em>); Stage 2: Substantive application.</li>
+                <li><strong>Court orders:</strong> <em>Mandamus</em> (perform duty), <em>Prohibition</em>, <em>Certiorari</em> (quash & send back for reconsideration), injunction, declaratory judgment, damages/restitution (additional relief only), interim relief.</li>
+              </ul>
+            </li>
+            <li><strong>Judicial Safeguards:</strong> Independence <span class="zh">(司法獨立)</span>, Impartiality <span class="zh">(公正無私)</span>, Accountability (protected tenure & lawful removal, reasoned judgments, appeals).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Hong Kong & Chinese Mainland Constitutional Frameworks",
+        zhHeading: "香港與中國內地憲制架構",
+        html: `
+          <ul>
+            <li><strong>Hong Kong's Constitutional Framework:</strong> PRC Constitution (national framework) + Basic Law (HKSAR systems/powers).
+              <ul>
+                <li><strong>Article 2:</strong> High degree of autonomy; executive, legislative, independent judicial power including final adjudication.</li>
+                <li><strong>Article 8:</strong> Maintains common law.</li>
+                <li><strong>Article 62:</strong> HKSAR Government powers; <strong>Articles 64 & 73:</strong> LegCo powers.</li>
+                <li><strong>Article 85:</strong> Independent judicial power free from interference.</li>
+                <li><strong>Article 82 vs Article 158:</strong> CFA holds power of <strong>final adjudication <span class="zh">(終審權)</span></strong> vs NPCSC holds power of <strong>Basic Law interpretation <span class="zh">(基本法解釋權)</span></strong>.</li>
+                <li><strong>1999 Right-of-Abode Cases:</strong> Jan 1999 CFA ruling vs June 1999 NPCSC interpretation — Final adjudication (<em>"Who wins this case?"</em>) ≠ exclusive interpretation (<em>"What does this Basic Law provision mean?"</em>).</li>
+              </ul>
+            </li>
+            <li><strong>Chinese Mainland Constitutional Structure:</strong> PRC Constitution <strong>Article 1</strong> (Communist Party leadership), <strong>Article 3</strong> (Democratic centralism <span class="zh">(民主集中制)</span>; people's congress system), <strong>Article 57</strong> (National People's Congress as highest state organ of power).</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: 3,
+    code: "Module 3 (Weeks 4–5)",
+    title: "Democracy & Authoritarianism",
+    zhTitle: "民主與威權主義",
+    sections: [
+      {
+        heading: "Key Terms & Defining Democracy",
+        zhHeading: "核心概念與民主的定義",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Concept</th><th>Definition & Comparative Examples</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Regime <span class="zh">(政體)</span></strong></td><td>Fundamental rules and institutions determining how power is accessed and exercised (e.g., South Korea democratic transition, Thailand military coups, North Korea totalitarian).</td></tr>
+                <tr><td><strong>State <span class="zh">(國家)</span></strong></td><td>Enduring political organisation with sovereignty over territory and population.</td></tr>
+                <tr><td><strong>Government <span class="zh">(政府)</span></strong></td><td>Particular leadership and administration holding office at a given time.</td></tr>
+                <tr><td><strong>Democracy <span class="zh">(民主)</span></strong></td><td>Rule by the people (<em>Demos</em> + <em>kratos</em>, Ancient Athens 5th c. BCE — excluded women, slaves, non-citizens).</td></tr>
+                <tr><td><strong>Hybrid Regime <span class="zh">(混合政體)</span></strong></td><td>Combines democratic institutions (e.g., elections) with authoritarian practices.</td></tr>
+                <tr><td><strong>Authoritarianism <span class="zh">(威權主義)</span></strong></td><td>Concentration of power, limited pluralism, weak accountability.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Direct vs Representative Democracy:</strong> Direct democracy (citizens decide policies directly, e.g., Switzerland referenda) vs Representative democracy (elected officials decide, e.g., Japan, USA).</li>
+            <li><strong>Historical Shifts & Waves:</strong> American Revolution (1776), French Revolution (1789), 19th-century suffrage expansion. Huntington's Waves: First Wave (1800s–1920s), Second Wave (1945–1960s), Third Wave (1974–early 1990s), Reverse Wave.</li>
+            <li><strong>Core Features of Liberal Democracy <span class="zh">(自由民主)</span>:</strong> Free & fair elections, rule of law, separation of powers, civil liberties, independent media & civil society. Contrast with <strong>Illiberal Democracy <span class="zh">(非自由民主)</span></strong> (e.g., Hungary, Poland, India).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Measuring Democracy (4 Major Datasets)",
+        zhHeading: "衡量民主的四種主要方法",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dataset / Index</th><th>Scale & Criteria</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Democracy-Dictatorship (DD)</strong></td>
+                  <td>Binary (Democracy / Autocracy): regular elections, &gt;1 party, actual alternation of power.</td>
+                </tr>
+                <tr>
+                  <td><strong>Polity IV / Polity 5</strong></td>
+                  <td>Scale -10 to +10: <strong>10</strong> Full Democracy; <strong>6 to 9</strong> Democracy; <strong>1 to 5</strong> Open Anocracy; <strong>-5 to 0</strong> Closed Anocracy; <strong>-10 to -6</strong> Autocracy. Evaluates executive recruitment, constraints, political competition, participation, rule of law.</td>
+                </tr>
+                <tr>
+                  <td><strong>Freedom House</strong></td>
+                  <td>0–100 score; rates countries as <strong>Free</strong>, <strong>Partly Free</strong>, or <strong>Not Free</strong> based on political rights & civil liberties.</td>
+                </tr>
+                <tr>
+                  <td><strong>V-Dem (Varieties of Democracy)</strong></td>
+                  <td>0–1 continuous scale, 450+ indicators, 50+ indices across 202 countries; measures 5 principles (electoral, liberal, participatory, deliberative, egalitarian).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Country comparisons examined:</strong> USA, Germany, Japan, Russia, Singapore, China, Hong Kong.</p>
+        `
+      },
+      {
+        heading: "Rival Models, Critiques & Global Democracy",
+        zhHeading: "競爭性民主模式、批判與全球民主",
+        html: `
+          <ul>
+            <li><strong>Pluralist Model <span class="zh">(多元主義模式)</span>:</strong> Robert Dahl's <em>"polyarchy" <span class="zh">(多元政體)</span></em> — power dispersed among competing groups.</li>
+            <li><strong>Elitist Critique <span class="zh">(精英主義批判)</span>:</strong> C. Wright Mills (<em>The Power Elite</em>, 1956); Pareto & Robert Michels (<em>"Iron law of oligarchy" <span class="zh">(寡頭鐵律)</span></em>).</li>
+            <li><strong>Corporatist Systems <span class="zh">(統合主義體制)</span>:</strong> Tripartite negotiations among state, business, and labour (Nordic countries, postwar Japan).</li>
+            <li><strong>Marxist & Critical Perspectives:</strong> Karl Marx; Antonio Gramsci's <em>"hegemony" <span class="zh">(文化霸權)</span></em>.</li>
+            <li><strong>"Democratic Overload" & New Right Critiques:</strong> Excess group demands strain state budgets and governability.</li>
+            <li><strong>Global & Cosmopolitan Democracy:</strong> EU Parliament (<em>"democratic deficit" <span class="zh">(民主赤字)</span></em>), UN Security Council P5 veto vs General Assembly one-nation-one-vote. Barriers: sovereignty, power imbalances, weak global civil society, institutional design.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Types of Authoritarianism & Survival Strategies",
+        zhHeading: "威權政體類型與維繫策略",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Authoritarian / Non-Democratic Type</th><th>Key Characteristics & Country Examples</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Monarchy <span class="zh">(君主制)</span></strong></td>
+                  <td>Constitutional (Japan, UK, Spain), Parliamentary (Sweden, Canada, Australia), Absolute (Saudi Arabia, Brunei, Oman), Elective (Malaysia, Vatican City), Commonwealth realms (Canada, NZ, Jamaica).</td>
+                </tr>
+                <tr>
+                  <td><strong>Military Rule <span class="zh">(軍人統治)</span></strong></td>
+                  <td>Myanmar (2021 junta/SAC), Mali (2020–21 Gen. Assimi Goïta), Burkina Faso (2022 Capt. Ibrahim Traoré), Niger (2023 Gen. Abdourahamane Tchiani), Guinea (2021 Col. Mamady Doumbouya), Sudan (2021/2023 SAF vs RSF), Pakistan/Egypt (military-backed authoritarianism).</td>
+                </tr>
+                <tr>
+                  <td><strong>One-Party Rule <span class="zh">(一黨制)</span></strong></td>
+                  <td>Single-party dominance, party-state fusion, centralized governance, control of dissent (CCP, CPV, PCC, LPRP, WPK).</td>
+                </tr>
+                <tr>
+                  <td><strong>Personalistic Dictatorships <span class="zh">(個人獨裁)</span></strong></td>
+                  <td>Personalized power, weak institutions, cult of personality, rule through fear, uncertain succession (North Korea Kim dynasty; Turkmenistan Niyazov & Berdimuhamedow).</td>
+                </tr>
+                <tr>
+                  <td><strong>Hybrid Regimes <span class="zh">(混合政體)</span></strong></td>
+                  <td>Managed elections, democratic façade, strong executive, selective freedoms (Singapore, Turkey since 2016, Russia, HK since 2020; Nations in Transit Democratizing/Cyclical/Autocratizing hybrids).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Legitimacy & Survival Strategies:</strong> Performance legitimacy <span class="zh">(績效認受性)</span>, Ideological appeal, Nationalism, <strong>Co-optation Theory <span class="zh">(吸納理論)</span></strong> (e.g., China's United Front, Iran's Guardian Council), Propaganda & Media Control.</li>
+            <li><strong>Why Authoritarian Regimes Hold Elections:</strong> Claim legitimacy, manage elite competition, identify opponents/weak support areas, demonstrate strength.</li>
+            <li><strong>Authoritarian Resilience vs Collapse:</strong> Lasts due to adaptability, resources, security control, legitimacy; collapses due to elite splits, economic crisis, loss of legitimacy, security breakdown.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Democratization, Backsliding & Global Rankings",
+        zhHeading: "民主化、民主倒退與全球指標",
+        html: `
+          <ul>
+            <li><strong>Pathways to Democratization:</strong> Top-down (Taiwan), Bottom-up (Philippines), Pact-based (Spain), Revolutionary (Eastern Europe 1989). Successful cases (South Africa, Spain, South Korea, Taiwan) vs Failed/Reversed transitions (Myanmar, Thailand, Venezuela).</li>
+            <li><strong>Competitive Authoritarianism <span class="zh">(競爭性威權主義)</span> & Democratic Backsliding <span class="zh">(民主倒退)</span>:</strong> Gradual weakening of checks & balances, controlling information, tilting elections, reducing civil liberties, concentrating executive power.</li>
+            <li><strong>Global Trends & Threats:</strong> Global democratic recession, authoritarian collaboration (strategic partnerships, digital authoritarianism, norm erosion), populism, polarization, disinformation, inequality, executive overreach.</li>
+            <li><strong>Further Food for Thought:</strong> Similarities ("tyranny of the majority", formal vs substantive democracy) vs differences; Development performance (GDP growth vs infant mortality, education, life expectancy, happiness); <strong>Best Countries Rankings (2023, 2024, 2026)</strong> — Switzerland #1; <strong>World Happiness Report 2026</strong> — Finland #1.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: 4,
+    code: "Module 4",
+    title: "Political Power Through Elections: Parties, Representation & Elections",
+    zhTitle: "透過選舉獲得政治權力：政黨、代議制與選舉",
+    sections: [
+      {
+        heading: "Organising Framework & The 2026 US Midterm Puzzle",
+        zhHeading: "分析框架與2026年美國中期選舉謎題",
+        html: `
+          <div class="chain-box">Citizens → parties and candidates → votes → seats → governing authority → accountability</div>
+          <p><strong>Central distinction:</strong> Winning votes, winning seats, and controlling government are not necessarily the same achievement.</p>
+          <ul>
+            <li><strong>2026 US Midterm Elections (3 November 2026):</strong> Voters elected all 435 House seats and 35 Senate seats (plus 36 governors), while the presidency was not contested.</li>
+            <li><strong>Outcome:</strong> Projected Democratic majorities in both incoming congressional chambers (taking office Jan 2027) while Republican Donald Trump remained President → <strong>Divided government <span class="zh">(分立政府)</span></strong>.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Political Parties, Functions & Party Systems",
+        zhHeading: "政黨、功能與政黨制度",
+        html: `
+          <p>A <strong>political party <span class="zh">(政黨)</span></strong> is an organised group that seeks to place its candidates in public office and pursue shared political objectives through a party programme/platform.</p>
+          <ul>
+            <li><strong>Interest aggregation <span class="zh">(利益聚合)</span>:</strong> Combining competing demands into a manageable political programme through prioritisation, negotiation, and compromise.</li>
+            <li><strong>Four Functions of Parties:</strong> 1. Recruitment <span class="zh">(政治招募)</span>, 2. Mobilisation <span class="zh">(政治動員)</span>, 3. Coordination <span class="zh">(協調)</span>, 4. Opposition and scrutiny <span class="zh">(反對與監督)</span>.</li>
+            <li><strong>Gatekeeping & Party discipline <span class="zh">(政黨紀律)</span>:</strong> Parties filter participation; party discipline encourages representatives to support their party's position.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Party System Pattern</th><th>Defining Question</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>One-party rule <span class="zh">(一黨制)</span></strong></td><td>Can an opposition party realistically compete to replace the governing party?</td></tr>
+                <tr><td><strong>Two-party competition <span class="zh">(兩黨制)</span></strong></td><td>Do two parties dominate realistic alternatives for governing power?</td></tr>
+                <tr><td><strong>Multiparty competition <span class="zh">(多黨制)</span></strong></td><td>Do several parties significantly affect government formation or legislative outcomes?</td></tr>
+                <tr><td><strong>Predominant-party pattern <span class="zh">(一黨獨大制)</span></strong></td><td>Does one party repeatedly win, and under what competitive conditions?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Three Distinct Dimensions:</strong> Party system (who competes?), Electoral system (how do votes become seats?), System of government (executive-legislative relations). Distinguish <strong>Coalition government <span class="zh">(聯合政府)</span></strong> from <strong>Divided government <span class="zh">(分立政府)</span></strong>.</p>
+        `
+      },
+      {
+        heading: "Models of Representation & Accountability",
+        zhHeading: "代議制模式與問責",
+        html: `
+          <p><strong>2026 US Midterm Historic Firsts:</strong> Keisha Lance Bottoms (first Black woman elected governor of any US state, Georgia), Deb Haaland (first Native American woman governor, NM), Peggy Flanagan (first Native American woman US Senator, MN), Abdul El-Sayed (first Muslim American US Senator, MI), Chris Pappas (first openly gay man US Senator, NH), Gina Hinojosa (TX), Xavier Becerra (CA), Byron Donalds (FL), David Crowley (WI), Aaron Ford (NV), Amy Klobuchar (MN), Marsha Blackburn (TN), Amy Acton (OH).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Model of Representation</th><th>Core Principle & Mechanism</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Trustee <span class="zh">(受託人模式)</span></strong></td><td>Exercise independent judgement on constituents' behalf (<em>"I judge what best serves you"</em>).</td></tr>
+                <tr><td><strong>Delegate <span class="zh">(委任代表模式)</span></strong></td><td>Follow constituents' expressed preferences/instructions (<em>"I follow your expressed wishes"</em>).</td></tr>
+                <tr><td><strong>Mandate <span class="zh">(授權模式)</span></strong></td><td>Election authorises a party to deliver its electoral programme (<em>"I honour our electoral promises"</em>).</td></tr>
+                <tr><td><strong>Resemblance <span class="zh">(相似性模式)</span></strong></td><td>Representatives should reflect society's social diversity (<strong>Descriptive <span class="zh">(描述性代表)</span></strong> vs <strong>Substantive representation <span class="zh">(實質性代表)</span></strong>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="chain-box">Authorisation & Accountability: Choose representatives → observe their actions → evaluate performance → reward or replace them</div>
+        `
+      },
+      {
+        heading: "Elections, Electoral Systems & Hong Kong's 2025 LegCo",
+        zhHeading: "選舉、選舉制度與香港2025年立法會",
+        html: `
+          <ul>
+            <li><strong>Five Functions of Elections:</strong> Recruit officeholders, Enable accountability, Influence government formation, Communicate and educate, Build legitimacy (both bottom-up and top-down functions exist).</li>
+            <li><strong>Meaningful Electoral Competition:</strong> Choice, Participation, Information, Administration, Consequences, and Secret ballot <span class="zh">(不記名投票)</span>.</li>
+            <li><strong>Electoral System Design Features:</strong> <strong>District magnitude <span class="zh">(選區規模/應選名額)</span></strong> (number of seats elected in a district, NOT population/area), Ballot structure, Electoral formula.</li>
+            <li><strong>First Past the Post (FPTP) <span class="zh">(單議席相對多數制/領先者當選)</span>:</strong> Single-member district; candidate with a <strong>plurality <span class="zh">(相對多數)</span></strong> wins (does not require an <strong>absolute majority <span class="zh">(絕對多數)</span></strong> &gt;50%).</li>
+            <li><strong>Proportional Representation (PR) <span class="zh">(比例代表制)</span>:</strong> Aligns seat shares closely with vote shares; shaped by district magnitude, <strong>electoral threshold <span class="zh">(選舉門檻)</span></strong>, and allocation formula.</li>
+            <li><strong>Mixed Systems:</strong> <strong>Mixed-member proportional (MMP) <span class="zh">(聯立制)</span></strong> (linked: list seats compensate for district disproportionality) vs <strong>Parallel system <span class="zh">(並立制)</span></strong> (separate: list seats allocated independently without compensation).</li>
+            <li><strong>Hong Kong 2025 LegCo Electoral Components (90 seats total vs 70 pre-reform):</strong> 40 Election Committee constituency <span class="zh">(選舉委員會界別)</span>, 30 Functional constituencies <span class="zh">(功能界別)</span>, 20 Geographical constituencies <span class="zh">(地方選區)</span> (10 districts × 2 seats each, 1 vote per voter).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Interpreting Results & Four Explanations of Voting Behaviour",
+        zhHeading: "解讀選舉結果與投票行為的四種解釋",
+        html: `
+          <p>Distinguish winning votes, winning seats, controlling a chamber, controlling the executive, and claiming a policy mandate (a vote chooses between bundled alternatives, not separate referenda on every policy).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Voting Behaviour Model</th><th>Proposed Mechanism & Limitation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Party identification <span class="zh">(政黨認同模式)</span></strong></td><td>Lasting psychological attachment shapes perception; weaker when attachments dealign.</td></tr>
+                <tr><td><strong>2. Sociological <span class="zh">(社會學模式)</span></strong></td><td>Class, religion, ethnicity, region shape interests; group patterns do not determine every individual.</td></tr>
+                <tr><td><strong>3. Rational choice <span class="zh">(理性選擇模式)</span></strong></td><td>Voters compare alternatives against interests/performance (<strong>Retrospective voting <span class="zh">(回顧性投票)</span></strong> vs <strong>Prospective evaluation <span class="zh">(前瞻性評估)</span></strong>).</td></tr>
+                <tr><td><strong>4. Dominant ideology <span class="zh">(支配性意識形態模式)</span></strong></td><td>Unequal power shapes information and boundaries of political possibility; can understate agency.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="chain-box">Four Analytical Steps to Analyse an Election: 1. Actors → 2. Rules → 3. Outcome → 4. Interpretation</div>
+        `
+      }
+    ]
+  },
+  {
+    id: 5,
+    code: "Module 5 (#10)",
+    title: "Interest Groups, Civil Society & Social Movements",
+    zhTitle: "利益集團、公民社會與社會運動",
+    sections: [
+      {
+        heading: "Core Question, Four Forms & Group Classifications",
+        zhHeading: "核心問題、四種組織形式與團體分類",
+        html: `
+          <p><strong>Central Question:</strong> When does organised influence strengthen representation—and when does it privilege the already powerful? (Opening case: HK statutory minimum wage rose from HK$42.1 to HK$43.1/hr on 1 May 2026).</p>
+          <ul>
+            <li><strong>Four Related Forms:</strong> <strong>Political party</strong> (seeks public office), <strong>Interest group / Pressure group <span class="zh">(利益集團/壓力團體)</span></strong> (influences policy without seeking to govern), <strong>Social movement <span class="zh">(社會運動)</span></strong> (broader network pursuing social change with looser organisation), <strong>Civil society <span class="zh">(公民社會)</span></strong> (wider arena of voluntary organisations independent of the state).</li>
+            <li><strong>Wider Map of Groups:</strong> Communal groups (shared heritage/birth), Institutional groups (within state institutions, e.g., military, bureaucracy), Associational groups (voluntary shared goals). Note: <em>A population ≠ an association</em>.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Classification Dimension</th><th>Categories & Distinctions</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Whose interests?</strong></td>
+                  <td><strong>Sectional groups <span class="zh">(界別性利益集團)</span></strong> (defend members' interests: trade unions, chambers of commerce, professional bodies) vs <strong>Promotional groups <span class="zh">(倡議性利益集團)</span></strong> (advance a cause/principle: environment, animal welfare, civil liberties).</td>
+                </tr>
+                <tr>
+                  <td><strong>How close to government?</strong></td>
+                  <td><strong>Insider groups <span class="zh">(體制內團體)</span></strong> (regular, privileged access via consultation/advisory bodies) vs <strong>Outsider groups <span class="zh">(體制外團體)</span></strong> (lack access, reject compromises, or use public mobilisation).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Exam Habit:</strong> Define → identify evidence → qualify the classification.</p>
+        `
+      },
+      {
+        heading: "Larry Diamond & Competing Theoretical Perspectives",
+        zhHeading: "Larry Diamond 框架與競爭性理論視角",
+        html: `
+          <p><strong>Larry Diamond's Framework:</strong> Civil society acts as a check on state power and corruption, represents interests, informs citizens, develops participation skills, builds tolerance across divisions, and partners in effective, responsive government.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Theory</th><th>Core Argument & Mechanism</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Pluralism <span class="zh">(多元主義)</span></strong></td><td>Robert Dahl: Power is dispersed among competing groups; policymakers bargain among countervailing pressures.</td></tr>
+                <tr><td><strong>Elite / Marxist / Neopluralism <span class="zh">(精英/馬克思/新多元主義)</span></strong></td><td>C. Wright Mills (power elite); Marx (productive wealth); Neopluralism highlights business resource advantages and <strong>agenda power <span class="zh">(議程設定權力)</span></strong>.</td></tr>
+                <tr><td><strong>Collective Action <span class="zh">(集體行動理論)</span></strong></td><td>Mancur Olson's puzzle: <strong>Free-rider problem <span class="zh">(搭便車問題)</span></strong>; small groups with concentrated benefits organise easier than large diffuse groups; overcome via <strong>selective benefits <span class="zh">(選擇性誘因)</span></strong>.</td></tr>
+                <tr><td><strong>Corporatism <span class="zh">(統合主義)</span></strong></td><td>Incorporates selected interests into policy formulation/implementation (democratic tripartite bargaining vs authoritarian state corporatism; compare HK 2025 LegCo 30 functional seats).</td></tr>
+                <tr><td><strong>New Right / Public Choice <span class="zh">(新右派/公共選擇)</span></strong></td><td>Organised groups engage in <strong>rent-seeking <span class="zh">(尋租行為)</span></strong>—extracting protected benefits while spreading costs to taxpayers/consumers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        heading: "Influence Process & Inside vs Outside Strategies",
+        zhHeading: "影響過程與體制內外策略",
+        html: `
+          <div class="chain-box">Influence Process: Resources → Access → Tactics → Outcomes</div>
+          <ul>
+            <li><strong>Inside strategies <span class="zh">(體制內策略)</span>:</strong> Briefing civil servants, responding to consultations, submitting expert evidence, working with legislative committees. Risk: <strong>regulatory capture <span class="zh">(監管俘獲)</span></strong>. Note: <em>Lobbying ≠ bribery</em>.</li>
+            <li><strong>Outside strategies <span class="zh">(體制外策略)</span>:</strong> Public campaigns, petitions, demonstrations, strikes, boycotts. Uses <strong>framing <span class="zh">(框架建構)</span></strong> and occasionally <strong>civil disobedience <span class="zh">(公民抗命)</span></strong> (deliberate law-breaking for a principled public purpose).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Four Contemporary Cases & Democratic Evaluation Criteria",
+        zhHeading: "四個當代個案與民主評估標準",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Case Study</th><th>Key Facts & Analytical Takeaways</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. EU AI Rule-Making (2025–2026)</strong></td>
+                  <td>European Commission received final voluntary General-Purpose AI Code of Practice on 10 July 2025 (13 independent experts, &gt;1,000 stakeholders); AI Office Signatory Taskforce launched 3 August 2026. Shows technical access during rule design and implementation.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. EU–Mercosur Trade Agreement (2026)</strong></td>
+                  <td>EU + Argentina, Brazil, Paraguay, Uruguay. European beef/poultry/sugar farmers protested vs machinery/car/pharma exporters supported. European Parliament approved additional agricultural safeguards (10 Feb 2026); interim trade agreement began <strong>provisional application</strong> on 1 May 2026 (provisional application ≠ final ratification).</td>
+                </tr>
+                <tr>
+                  <td><strong>3. <em>KlimaSeniorinnen Schweiz</em> (2024)</strong></td>
+                  <td>Swiss older women climate association (&gt;2,000 members) used <strong>venue-shopping <span class="zh">(場域選擇)</span></strong> to European Court of Human Rights (Council of Europe, not EU). On 9 April 2024, ECtHR found violations of Art. 8 (climate protection) & Art. 6 (access to justice), granting the association <strong>legal standing <span class="zh">(訴訟資格)</span></strong> while ruling 4 individual applicants inadmissible.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Hong Kong Tobacco Controls (2025–2026)</strong></td>
+                  <td>2025 amendment ordinance gazetted 19 Sept 2025: from 1 Jan 2026 smoking while queuing prohibited, buffer zones expanded, fixed penalty raised to HK$3,000; from 30 April 2026 possession of alternative-smoking-product substances in public prohibited.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Social Movements & Digital Mobilisation:</strong> "New" movements since 1960s (identity, environment, autonomy). Digital tools lower coordination costs, but <em>reach is not durable power</em>.</li>
+            <li><strong>Four Criteria to Assess Democratic Impact:</strong> 1. Representation, 2. Participation and knowledge, 3. Accountability, 4. Public outcomes.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: 6,
+    code: "Module 6",
+    title: "Comparative Government: Parliamentary vs. Presidential Systems",
+    zhTitle: "比較政府：議會制與總統制",
+    sections: [
+      {
+        heading: "Central Question & Defining the Two Systems",
+        zhHeading: "核心問題與兩種體制的定義",
+        html: `
+          <p><strong>Central Question:</strong> How should power be organized in a democracy? Balancing efficiency and accountability.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Parliamentary System <span class="zh">(議會制)</span></th><th>Presidential System <span class="zh">(總統制)</span></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    • <strong>Core Principle:</strong> Fusion of executive and legislative branches.<br>
+                    • <strong>Head of Government</strong> (PM) is drawn from and accountable to Parliament (e.g., Boris Johnson forced to resign in 2022).<br>
+                    • <strong>Head of State</strong> is separate and symbolic (e.g., King Charles III, German President Steinmeier).<br>
+                    • Survival depends on legislative confidence (e.g., collapse of Israel's government in 2022).<br>
+                    • <strong>Examples:</strong> UK, Germany, India, Japan.
+                  </td>
+                  <td>
+                    • <strong>Core Principle:</strong> Strict separation of powers.<br>
+                    • <strong>President</strong> is both head of state and head of government.<br>
+                    • Directly elected by the people (or electoral college) for a fixed term (e.g., Brazil's Lula da Silva winning 4th term with 51.79% in runoff).<br>
+                    • Independent election; neither branch can dismiss the other under normal circumstances.<br>
+                    • <strong>Examples:</strong> United States, Brazil, Philippines, Indonesia.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        heading: "Institutional Frameworks & Leadership Structures",
+        zhHeading: "制度框架與領導結構比較",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mechanism</th><th>Parliamentary System</th><th>Presidential System</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Leadership Structure</strong></td><td><strong>Dual Executive <span class="zh">(雙元行政首長)</span></strong> (ceremonial head of state + PM, e.g., Germany's Steinmeier & Chancellor Friedrich Merz).</td><td><strong>Single Executive <span class="zh">(一元行政首長)</span></strong> (President combines both roles).</td></tr>
+                <tr><td><strong>Selecting the Leader</strong></td><td>Indirectly elected via parliamentary majority/coalition (e.g., UK 2024 Keir Starmer → replaced by Andy Burnham June 2026).</td><td>Directly elected in separate national election, creating a personal mandate.</td></tr>
+                <tr><td><strong>Cabinet & Ministers</strong></td><td>Sitting legislators (MPs) with collective responsibility to parliament.</td><td>Appointed by President (Secretaries); typically not members of the legislature.</td></tr>
+                <tr><td><strong>Exec–Leg Relations</strong></td><td>Mutual dependence (executive survives via legislative confidence).</td><td>Mutual independence (can produce divided government).</td></tr>
+                <tr><td><strong>Removing Executive</strong></td><td><strong>Vote of no confidence <span class="zh">(不信任投票)</span></strong> (quick, e.g., Canada 2011).</td><td><strong>Impeachment <span class="zh">(彈劾)</span></strong> (complex, rare, requires supermajority to convict, e.g., Trump 2019, 2021).</td></tr>
+                <tr><td><strong>Dissolving Legislature</strong></td><td>PM can request <strong>dissolution <span class="zh">(解散國會)</span></strong> for snap elections (e.g., UK 2019, NZ 2020).</td><td>President cannot dissolve legislature; fixed legislative terms.</td></tr>
+                <tr><td><strong>Party Discipline</strong></td><td>Strong bloc voting essential for government survival.</td><td>Generally weaker; district-oriented legislators (e.g., Sen. Joe Manchin).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        heading: "Strengths, Weaknesses & 9-Aspect Comparison",
+        zhHeading: "優缺點與九大維度比較",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Aspect</th><th>Parliamentary System</th><th>Presidential System</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Efficiency</strong></td><td>Swift lawmaking under unified government (UK Brexit 2020)</td><td><strong>Gridlock <span class="zh">(政治僵局)</span></strong> common under divided government (US DREAM Act)</td></tr>
+                <tr><td><strong>Stability</strong></td><td>Risk of frequent leadership turnover (UK 3 PMs in 2022: Johnson, Truss, Sunak)</td><td>Fixed terms ensure executive stability</td></tr>
+                <tr><td><strong>Accountability</strong></td><td>Clear party responsibility</td><td>Personal mandate, but accountability diffused across branches</td></tr>
+                <tr><td><strong>Flexibility</strong></td><td>Mid-term leadership replacement without general election</td><td>Inflexible removal process</td></tr>
+                <tr><td><strong>Minority Rights</strong></td><td>Coalitions include smaller parties (Germany traffic light coalition)</td><td>Divided government & courts check majoritarian actions</td></tr>
+                <tr><td><strong>Executive Dominance</strong></td><td>Risk of <strong>"elective dictatorship" <span class="zh">(民選獨裁)</span></strong> (Thatcher, Johnson prorogation)</td><td>Risk of <strong>"imperial presidency" <span class="zh">(帝王式總統)</span></strong> (concerns under Trump 2025)</td></tr>
+                <tr><td><strong>Lawmaking Success</strong></td><td>High bill passage rate (Japan LDP &gt;90%)</td><td>Depends on partisan control (Brazil Lula 2003–2010)</td></tr>
+                <tr><td><strong>Policy Continuity</strong></td><td>Prone to rapid change on coalition collapse (Italy)</td><td>Long-term stability possible, but vulnerable to partisan reversals</td></tr>
+                <tr><td><strong>Checks & Balances</strong></td><td>Weaker when majority is disciplined</td><td>Formal constitutional separation of powers</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        heading: "Theoretical Insights, Hybrid Systems & Democratic Stability",
+        zhHeading: "理論洞見、混合制與民主穩定性",
+        html: `
+          <ul>
+            <li><strong>Arend Lijphart's Model:</strong> Contrasts <strong>Consensus Democracy <span class="zh">(共識型民主)</span></strong> (Switzerland, Belgium, Germany — broad coalitions, PR, federalism, strong bicameralism/courts) with the <strong>Majoritarian "Westminster Model" <span class="zh">(西敏制)</span></strong> (UK — single-party majority, FPTP).</li>
+            <li><strong>Empirical Performance:</strong> No significant average GDP growth difference between systems; partisan control (unified vs divided/coalition) matters more for legislative passage than formal regime type alone.</li>
+            <li><strong>Hybrid / Semi-Presidential Systems <span class="zh">(半總統制)</span>:</strong> Combines directly elected president and PM accountable to parliament (France, Russia, Taiwan).</li>
+            <li><strong>Democratic Stability (Juan Linz vs Critics):</strong> Linz argues fixed terms create a winner-take-all zero-sum game encouraging anti-democratic moves (e.g., Fujimori's 1992 <em>autogolpe</em> in Peru); critics note presidential stability in US/Chile vs coups in parliamentary Thailand.</li>
+            <li><strong>Contemporary Challenges:</strong> Populism <span class="zh">(民粹主義)</span>, Polarization <span class="zh">(政治極化)</span>, Democratic backsliding <span class="zh">(民主倒退)</span>, Technological change.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: 7,
+    code: "Module 7 (#11)",
+    title: "Global Politics: Globalisation, International Organisations & the Nation-State",
+    zhTitle: "全球政治：全球化、國際組織與民族國家",
+    sections: [
+      {
+        heading: "Guiding Questions, Core Concepts & Dimensions of Globalisation",
+        zhHeading: "引導問題、核心概念與全球化的四個維度",
+        html: `
+          <p><strong>Two Guiding Questions:</strong> (1) What is globalisation? (2) How do international organisations affect politics and state power?<br>
+          <strong>Final Course Question:</strong> Who has the power to shape our lives when political problems cross national borders?</p>
+          <ul>
+            <li><strong>Core Concepts:</strong> <strong>State <span class="zh">(國家)</span></strong> (enduring political organisation), <strong>Government <span class="zh">(政府)</span></strong> (leadership at a given time), <strong>Nation <span class="zh">(民族)</span></strong> (community sharing collective identity), <strong>Nation-state <span class="zh">(民族國家)</span></strong> (ideal type where state borders match a national community).</li>
+            <li><strong>Globalisation <span class="zh">(全球化)</span>:</strong> Widening, deepening, and accelerating interconnectedness of societies across national borders.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dimension</th><th>What Crosses Borders?</th><th>Political Question</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Economic</strong></td><td>Goods, services, investment, production</td><td>Who gains, who loses, and who regulates?</td></tr>
+                <tr><td><strong>Technological</strong></td><td>Data, digital services, knowledge</td><td>Who controls platforms, infrastructure, and access?</td></tr>
+                <tr><td><strong>Social & Cultural</strong></td><td>People, identities, media, symbols</td><td>How do identities change or resist change?</td></tr>
+                <tr><td><strong>Political</strong></td><td>Rules, organisations, campaigns, policy ideas</td><td>Who makes decisions beyond the national level?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Politics Shapes Globalisation:</strong> Technology explains what becomes <em>possible</em>; politics explains what becomes <em>permitted, encouraged, or restricted</em> (WTO World Trade Report 2026).</li>
+            <li><strong>Interdependence <span class="zh">(相互依存)</span> & Sovereignty <span class="zh">(主權)</span>:</strong> Interdependence creates opportunities and asymmetric vulnerabilities. Distinguish 3 aspects of sovereignty: <strong>1. Legal authority</strong>, <strong>2. Policy autonomy</strong>, <strong>3. Effective capacity</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Global Actors, Global Governance & How IOs Change State Power",
+        zhHeading: "全球行動者、全球治理與國際組織如何改變國家權力",
+        html: `
+          <ul>
+            <li><strong>Five Global Actors:</strong> States, Intergovernmental organisations (IGOs: UN, WTO, WHO, IMF), Multinational corporations (MNCs), International NGOs (INGOs), Social movements and networks.</li>
+            <li><strong>Global Governance <span class="zh">(全球治理)</span> ≠ Global Government <span class="zh">(世界政府)</span>:</strong> Shared problems are managed across borders through rules, agreements, standards, and institutions without an overarching world government.</li>
+            <li><strong>Three Coexisting Effects of IOs on State Power:</strong> (1) Constraint, (2) Empowerment, (3) Unequal influence — operating through <strong>6 mechanisms:</strong> Common rules, Coordination, Information, Monitoring, Resources, Decision rules.</li>
+            <li><strong>United Nations (UN):</strong> General Assembly (1 vote per member state, non-binding resolutions) vs Security Council (15 members; 5 permanent members hold <strong>veto power <span class="zh">(否決權)</span></strong>; substantive resolutions require ≥9 affirmative votes and no P5 veto; abstention ≠ veto; 26 Oct 2026 GA debate on veto reform).</li>
+          </ul>
+        `
+      },
+      {
+        heading: "Contemporary Cases: WTO, IMF, WHO & COP31",
+        zhHeading: "當代個案：世貿組織、國際貨幣基金組織、世衛與氣候大會",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Case</th><th>Key Developments & Political Lessons</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>WTO & Appellate Body</strong></td>
+                  <td>Replaces unilateral retaliation with negotiated rules. As of Nov 2026, the Appellate Body still lacks a quorum (since Dec 2019), but panel proceedings and alternative arbitration continue—weakened enforcement ≠ disappearance of rules.</td>
+                </tr>
+                <tr>
+                  <td><strong>IMF</strong></td>
+                  <td><strong>Conditionality <span class="zh">(貸款附加條件)</span></strong> (policy reforms in exchange for financial aid) + <strong>Weighted voting <span class="zh">(加權投票制)</span></strong> (based on financial quotas). Tension between crisis-management capacity and policy autonomy.</td>
+                </tr>
+                <tr>
+                  <td><strong>WHO Pandemic Agreement</strong></td>
+                  <td>Main text adopted May 2025; as of Nov 2026 still negotiating PABS Annex (target May 2027). Enters into force 30 days after 60 countries complete <strong>ratification <span class="zh">(批准)</span></strong> (adoption ≠ entry into force; WHO cannot impose lockdowns/mandatory vaccines).</td>
+                </tr>
+                <tr>
+                  <td><strong>Climate Change & COP31 (Nov 2026)</strong></td>
+                  <td><strong>Collective-action problem <span class="zh">(集體行動難題)</span></strong>. COP31 (Antalya, Türkiye, 9–22 Nov 2026) ended without an overarching climate pact due to disputes over fossil-fuel transition language, ambition, and climate finance—failure of final pact ≠ erasure of existing obligations.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        heading: "Gen Z Movements (2024–2026) & Four Theoretical Lenses",
+        zhHeading: "Z世代運動（2024–2026）與四大國際關係理論視角",
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Gen Z Youth Protest Case</th><th>Grievances & Outcome</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Kenya (2024)</strong></td><td>Tax hikes & governance → President William Ruto abandoned Finance Bill (<strong>policy reversal</strong>).</td></tr>
+                <tr><td><strong>Nepal (2025–2026)</strong></td><td>Social media ban & corruption → PM K. P. Sharma Oli resigned Sept 2025 → March 2026 election landslide for Rastriya Swatantra Party (<strong>democratic transition</strong>).</td></tr>
+                <tr><td><strong>Madagascar (2025)</strong></td><td>Water/electricity shortages & corruption → President Andry Rajoelina fled, Oct 2025 military coup, AU suspension (<strong>military takeover</strong>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Theoretical Lens</th><th>Core Emphasis & Climate Cooperation Reading</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Realism <span class="zh">(現實主義)</span></strong></td><td>Power, security, state competition; worries about national costs, strategic advantage, and dependence.</td></tr>
+                <tr><td><strong>Liberal Institutionalism <span class="zh">(自由制度主義)</span></strong></td><td>Cooperation, interdependence, institutions; rules help monitor commitments if incentives align.</td></tr>
+                <tr><td><strong>Constructivism <span class="zh">(建構主義)</span></strong></td><td>Ideas, identities, norms; beliefs about responsibility and a "just transition" shape acceptable policies.</td></tr>
+                <tr><td><strong>Marxist & Critical Approaches <span class="zh">(馬克思主義與批判途徑)</span></strong></td><td>Capitalism, hierarchy, unequal distribution of climate costs and benefits across countries and classes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Course Synthesis:</strong> Nine core concepts—Power, Authority, Sovereignty, Legitimacy, Representation, Accountability, Equality, Institutions, Civil society—help us ask: <em>Who decides? Who benefits? Who is represented? Who is accountable? What alternatives are possible?</em></p>
+        `
+      }
+    ]
+  }
+];
+
+// =========================================================================
+// DATA: 42 PRACTICE MULTIPLE-CHOICE QUESTIONS (6 PER MODULE: 2E, 2M, 2H)
+// =========================================================================
+const QUIZ_QUESTIONS = [
+  // MODULE 1
+  {
+    id: 101, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy", difficulty: "Easy",
+    question: "Which branch of government is primarily responsible for directing public administration, developing policy, and implementing the law?",
+    options: [
+      "The executive branch",
+      "The judicial branch",
+      "The electoral commission",
+      "The constitutional convention"
+    ],
+    answer: 0,
+    explanation: "The executive is the branch of government that directs public administration, develops policy proposals, prepares budgets, and implements laws.",
+    zhExplanation: "行政機關（Executive）負責指導公共行政、制定政策草案、編製預算並執行法律。"
+  },
+  {
+    id: 102, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy", difficulty: "Easy",
+    question: "In the lecture's policy cycle teaching device, what is the correct sequence of stages?",
+    options: [
+      "Authorisation → agenda setting → evaluation → implementation → formulation → revision",
+      "Agenda setting → policy formulation → authorisation → implementation → evaluation → revision",
+      "Implementation → agenda setting → authorisation → policy formulation → revision → evaluation",
+      "Policy formulation → evaluation → agenda setting → implementation → authorisation → revision"
+    ],
+    answer: 1,
+    explanation: "While real policymaking is rarely strictly linear, the standard teaching sequence is: Agenda setting → policy formulation → authorisation → implementation → evaluation → revision.",
+    zhExplanation: "雖然現實中的政策制定很少完全呈線性發展，但標準教學順序為：議程設定 → 政策制定 → 授權 → 執行 → 評估 → 修訂。"
+  },
+  {
+    id: 103, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy", difficulty: "Medium",
+    question: "Under Article 74 of the Hong Kong Basic Law, what restriction applies to bills introduced individually or jointly by Members of the Legislative Council?",
+    options: [
+      "Members may not introduce any bills unless approved by a territory-wide referendum",
+      "Members' bills must not relate to public expenditure, political structure, or the operation of the government, and require the Chief Executive's written consent if relating to government policies",
+      "Members' bills may only concern municipal sanitation and traffic regulations",
+      "Members' bills automatically override government bills if passed by a simple majority"
+    ],
+    answer: 1,
+    explanation: "Article 74 of the Basic Law restricts LegCo Members' bills: they may not relate to public expenditure, political structure, or government operation, and require written consent of the Chief Executive before introduction if they relate to government policies.",
+    zhExplanation: "《基本法》第74條限制立法會議員提出的法案：不得涉及公共開支、政治體制或政府運作；凡涉及政府政策者，在提出前必須得到行政長官的書面同意。"
+  },
+  {
+    id: 104, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy", difficulty: "Medium",
+    question: "What does Michael Lipsky's concept of 'street-level bureaucracy' emphasize?",
+    options: [
+      "Only senior cabinet ministers exercise real discretion in public administration",
+      "Frontline officials effectively make policy when they interpret general rules, prioritise cases, and respond to limited time and resources",
+      "Bureaucracies operate with perfect predictability and zero individual discretion",
+      "Citizens directly vote on every administrative regulation at the local street level"
+    ],
+    answer: 1,
+    explanation: "Lipsky's street-level bureaucracy shows that frontline workers (such as police, teachers, and social workers) inevitably exercise discretion when applying general rules to concrete cases under resource constraints, thereby shaping policy in practice.",
+    zhExplanation: "Lipsky的「基層官僚」概念指出，前線人員（如警察、教師、社工）在資源有限的情況下將一般規則應用於具體個案時，不可避免地會行使自由裁量權，從而實質上塑造了政策結果。"
+  },
+  {
+    id: 105, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy", difficulty: "Hard",
+    question: "In the principal-agent concept applied to executive-bureaucratic relations, what creates an information problem for political leaders?",
+    options: [
+      "Political leaders possess complete technical data while civil servants have none",
+      "Political leaders delegate tasks to officials for their expertise, making it difficult for the principal to verify whether the agent implements policy exactly as intended",
+      "Legislatures prohibit ministers from communicating with departmental heads",
+      "Bureaucrats are elected independently by voters every two years"
+    ],
+    answer: 1,
+    explanation: "Because political principals rely on bureaucratic agents for specialised expertise and daily operational execution, information asymmetry arises, making it difficult for leaders to monitor whether officials fully follow policy intentions.",
+    zhExplanation: "由於政治領導人（委託人）依賴官僚機構（代理人）的專業知識與日常執行，兩者之間會產生資訊不對稱，使領導人難以確認官員是否完全按照原意執行政策。"
+  },
+  {
+    id: 106, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy", difficulty: "Hard",
+    question: "Which pair accurately distinguishes an 'ex ante' control from an 'ex post' control over the bureaucracy?",
+    options: [
+      "Ex ante: judicial review after a decision; Ex post: statutory mandate before action",
+      "Ex ante: legislative budgeting and prior approval before action; Ex post: financial audits and Ombudsman investigations after action",
+      "Ex ante: media criticism after policy failure; Ex post: civil service recruitment exams",
+      "Ex ante: post-implementation evaluation; Ex post: pre-legislative consultation"
+    ],
+    answer: 1,
+    explanation: "Ex ante controls operate before administrative action occurs (such as statutory mandates, budgeting, and prior approval), whereas ex post controls evaluate and correct actions afterward (such as audits, Ombudsman reviews, and judicial review).",
+    zhExplanation: "事前控制（Ex ante）在行政行動發生前進行約束（如法定授權、預算審批）；事後控制（Ex post）則在行動後進行審查與問責（如審計署審查、申訴專員調查及司法覆核）。"
+  },
+
+  // MODULE 2
+  {
+    id: 201, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary", difficulty: "Easy",
+    question: "What is the core distinction between 'rule by law' and 'rule of law'?",
+    options: [
+      "Rule by law requires an unwritten constitution, whereas rule of law requires a codified one",
+      "Under rule by law, government uses law as an instrument to direct society; under rule of law, government itself is bound by legal limits",
+      "Rule by law applies only to criminal cases, whereas rule of law applies only to civil disputes",
+      "There is no analytical difference between the two concepts"
+    ],
+    answer: 1,
+    explanation: "Rule by law treats law as a tool of governance over citizens, whereas rule of law requires that the government itself operates within legal boundaries enforced by independent courts.",
+    zhExplanation: "「以法治國」（Rule by law）將法律視為政府管治社會的工具；而「法治」（Rule of law）則要求政府本身亦受法律限制，並由獨立法院加以約束。"
+  },
+  {
+    id: 202, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary", difficulty: "Easy",
+    question: "Under Article 82 of the Basic Law, which institution is vested with the power of final adjudication in the Hong Kong Special Administrative Region?",
+    options: [
+      "The Department of Justice",
+      "The Court of Final Appeal",
+      "The Legislative Council",
+      "The Ombudsman"
+    ],
+    answer: 1,
+    explanation: "Article 82 of the Basic Law states that the power of final adjudication of the HKSAR shall be vested in the Court of Final Appeal (CFA).",
+    zhExplanation: "《基本法》第82條訂明，香港特別行政區的終審權屬於香港特別行政區終審法院。"
+  },
+  {
+    id: 203, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary", difficulty: "Medium",
+    question: "In United States v. Nixon (1974), how did the US Supreme Court rule regarding executive privilege?",
+    options: [
+      "Executive privilege does not exist under the US Constitution",
+      "Executive privilege is absolute and shields all presidential communications from any court",
+      "Executive privilege exists, but it is not absolute and cannot outweigh the demonstrated need for evidence in a criminal trial",
+      "Only Congress, not the Supreme Court, may decide disputes over presidential tapes"
+    ],
+    answer: 2,
+    explanation: "In a unanimous 8–0 ruling, the Supreme Court held that while executive privilege is constitutionally rooted, a generalized claim of confidentiality cannot override the specific, demonstrated need for evidence in a pending criminal trial.",
+    zhExplanation: "美國最高法院以8比0一致裁定，行政特權雖然存在，但並非絕對；籠統的保密理由不能凌駕於刑事審訊中對關鍵證據的明確需求。"
+  },
+  {
+    id: 204, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary", difficulty: "Medium",
+    question: "In Kong Yunming v. Director of Social Welfare (2013), why did Hong Kong's Court of Final Appeal strike down the seven-year residence requirement for CSSA?",
+    options: [
+      "Because the Chief Executive had failed to sign the welfare budget",
+      "Because the government had not adequately justified the restriction on the right to social welfare under Basic Law Articles 36 and 145",
+      "Because CSSA payments are regulated exclusively by international treaties",
+      "Because only the Legislative Council can set residence requirements"
+    ],
+    answer: 1,
+    explanation: "The CFA held that increasing the residence requirement from one year to seven years infringed the right to social welfare under Basic Law Articles 36 and 145 without sufficient justification, thereby restoring the one-year rule.",
+    zhExplanation: "終審法院裁定，政府將綜援居港年期規定由一年提高至七年，未能提出充分理據證明該限制符合《基本法》第36條及第145條保障的社會福利權利，因而裁定違憲並恢復一年規定。"
+  },
+  {
+    id: 205, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary", difficulty: "Hard",
+    question: "What constitutional distinction emerged from the 1999 right-of-abode cases regarding Basic Law Articles 82 and 158?",
+    options: [
+      "The CFA holds the power of final adjudication to decide who wins a specific case, while the NPCSC holds authoritative interpretation power over what Basic Law provisions mean for future cases",
+      "The NPCSC directly retries criminal appeals from the High Court",
+      "The CFA may strike down provisions of the PRC National Constitution",
+      "Neither the CFA nor the NPCSC may interpret the Basic Law"
+    ],
+    answer: 0,
+    explanation: "The 1999 cases illustrated the distinction between final adjudication under Article 82 (deciding the outcome for the parties in a specific case) and legislative/constitutional interpretation under Article 158 (clarifying the meaning of Basic Law provisions for subsequent cases).",
+    zhExplanation: "1999年居港權案體現了第82條「終審權」（裁決特定案件中哪一方勝訴）與第158條全國人大常委會「解釋權」（闡明《基本法》條文涵義並適用於日後案件）之間的區別。"
+  },
+  {
+    id: 206, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary", difficulty: "Hard",
+    question: "Under the Law Society of Hong Kong's Judicial Review framework, what must an applicant establish at Stage 1 (Leave to apply for JR)?",
+    options: [
+      "Proof beyond a reasonable doubt that the minister acted with malicious intent",
+      "Standing to sue (sufficient interest) and a reasonably arguable case with a realistic prospect of success, normally filed within 3 months",
+      "Prior approval from the Chief Executive in Council",
+      "That the policy in question is economically inefficient"
+    ],
+    answer: 1,
+    explanation: "At Stage 1 (Leave), the court checks whether the applicant has standing (sufficient interest), filed promptly (within 3 months), and presents a reasonably arguable case with a realistic prospect of success. Judicial review assesses legality, not policy wisdom.",
+    zhExplanation: "在司法覆核第一階段（申請許可），法院會審查申請人是否具備起訴資格（足夠利益）、是否在三個月期限內提出，以及是否具備「合理可爭辯且有實際勝算」的理據。司法覆核審查合法性而非政策優劣。"
+  },
+
+  // MODULE 3
+  {
+    id: 301, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism", difficulty: "Easy",
+    question: "From which two ancient Greek words does the term 'democracy' originate, and what do they mean?",
+    options: [
+      "Demos (the people) and kratos (power/rule)",
+      "Polis (city) and nomos (custom)",
+      "Aristos (best) and archia (rule)",
+      "Civis (citizen) and lex (law)"
+    ],
+    answer: 0,
+    explanation: "'Democracy' comes from the Greek 'demos' (the people) and 'kratos' (power or rule), meaning 'rule by the people'—first practised in 5th-century BCE Athens (though excluding women, slaves, and non-citizens).",
+    zhExplanation: "「Democracy」源自古希臘語 demos（人民）與 kratos（權力/統治），意為「人民的統治」，最早見於公元前5世紀的雅典（當時排除了女性、奴隸及非公民）。"
+  },
+  {
+    id: 302, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism", difficulty: "Easy",
+    question: "According to the lecture's global rankings data, which country ranked 1st in the 2026 Best Countries Rankings, and which ranked 1st in the World Happiness Report 2026?",
+    options: [
+      "United States (Best Countries) and Japan (World Happiness)",
+      "Switzerland (Best Countries) and Finland (World Happiness)",
+      "Singapore (Best Countries) and Norway (World Happiness)",
+      "Germany (Best Countries) and Denmark (World Happiness)"
+    ],
+    answer: 1,
+    explanation: "Switzerland ranked #1 in the Best Countries Rankings (2023, 2024, and 2026), while Finland ranked #1 in the World Happiness Report 2026 based on life-evaluation scores.",
+    zhExplanation: "瑞士在2023、2024及2026年「最佳國家排名」中均位列第一；而芬蘭則在2026年《世界幸福報告》中位居榜首。"
+  },
+  {
+    id: 303, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism", difficulty: "Medium",
+    question: "On the Polity IV / Polity 5 scale (-10 to +10), how is a regime scoring between -5 and 0 classified?",
+    options: [
+      "Full Democracy",
+      "Open Anocracy",
+      "Closed Anocracy",
+      "Full Autocracy"
+    ],
+    answer: 2,
+    explanation: "Polity scores categorize regimes as: +10 Full Democracy; +6 to +9 Democracy; +1 to +5 Open Anocracy; -5 to 0 Closed Anocracy; and -10 to -6 Autocracy.",
+    zhExplanation: "Polity 指數將政體劃分為：+10 完全民主；+6至+9 民主；+1至+5 開放式無體制政體；-5至0 封閉式無體制政體（Closed Anocracy）；-10至-6 專制政體。"
+  },
+  {
+    id: 304, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism", difficulty: "Medium",
+    question: "Which sociologist argued in The Power Elite (1956) that a small interlocking group of military, corporate, and political leaders dominates US policymaking?",
+    options: [
+      "Robert Dahl",
+      "C. Wright Mills",
+      "Arend Lijphart",
+      "Max Weber"
+    ],
+    answer: 1,
+    explanation: "C. Wright Mills argued in 'The Power Elite' (1956) that concentrated power among top corporate, military, and political elites undermines genuine pluralist democracy.",
+    zhExplanation: "社會學家 C. Wright Mills 在《權力精英》（1956）中指出，企業、軍方與政治高層組成的緊密精英集團主導了美國決策，削弱了真正的多元民主。"
+  },
+  {
+    id: 305, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism", difficulty: "Hard",
+    question: "Why do many authoritarian regimes hold regular elections despite restricting genuine multiparty competition?",
+    options: [
+      "Because international law automatically removes any leader who skips an election",
+      "To claim domestic and international legitimacy, manage elite competition, identify opponents, and demonstrate regime strength",
+      "Because authoritarian constitutions always grant opposition parties control of the military",
+      "To ensure proportional representation for all minority groups"
+    ],
+    answer: 1,
+    explanation: "Authoritarian elections serve strategic functions: projecting legitimacy, distributing spoils and managing elite rivalries, gathering information on local support/opposition, and deterring challengers by displaying overwhelming margins.",
+    zhExplanation: "威權政體定期舉行選舉具有策略功能：塑造國內外認受性、管理精英內部競爭與利益分配、識別反對勢力與支持薄弱地區，以及透過壓倒性得票展現政權實力以震懾挑戰者。"
+  },
+  {
+    id: 306, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism", difficulty: "Hard",
+    question: "How does 'democratic backsliding' typically differ from a classic military coup d'état?",
+    options: [
+      "Democratic backsliding happens overnight through foreign invasion, whereas coups take decades",
+      "Democratic backsliding is a gradual, step-by-step erosion of checks and balances, media freedom, and civil liberties—often led by elected leaders using seemingly legal measures",
+      "Democratic backsliding only occurs in absolute monarchies",
+      "Democratic backsliding strengthens judicial independence while abolishing elections"
+    ],
+    answer: 1,
+    explanation: "Unlike sudden coups, democratic backsliding involves incremental institutional erosion—weakening courts, tilting electoral rules, and curbing media—often carried out by democratically elected incumbents through legalistic channels.",
+    zhExplanation: "與突發的軍事政變不同，「民主倒退」是指民選領導人往往透過看似合法的修法或行政手段，逐步削弱制衡機制、司法獨立、新聞自由與公民權利。"
+  },
+
+  // MODULE 4
+  {
+    id: 401, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections", difficulty: "Easy",
+    question: "What is the defining organisational distinction between a political party and an interest group?",
+    options: [
+      "Political parties have fewer members than interest groups",
+      "A political party seeks to place its candidates in public office to govern, whereas an interest group seeks to influence public decisions without seeking office itself",
+      "Interest groups are illegal in representative democracies",
+      "Political parties focus exclusively on a single environmental issue"
+    ],
+    answer: 1,
+    explanation: "A political party is defined by its goal of nominating candidates to win public office and exercise governing authority, whereas an interest group seeks to influence policymakers from outside office.",
+    zhExplanation: "政黨的核心定義是提名候選人競逐公職並掌握管治權力；而利益集團則旨在影響公共決策，本身並不尋求執政。"
+  },
+  {
+    id: 402, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections", difficulty: "Easy",
+    question: "In electoral systems analysis, what does the term 'district magnitude' refer to?",
+    options: [
+      "The geographical area of a constituency in square kilometres",
+      "The total registered voter population in a constituency",
+      "The number of representatives (seats) elected in a district",
+      "The minimum percentage of votes required to win a bonus seat"
+    ],
+    answer: 2,
+    explanation: "District magnitude refers strictly to how many seats/representatives are elected from a given electoral district (e.g., 1 in single-member FPTP, 2 in HK's 2025 geographical constituencies), not its population or physical size.",
+    zhExplanation: "「選區規模/應選名額」（District magnitude）是指單一選區內選出的議席數目（例如單議席制為1席，香港2025年地方選區為每區2席），而非人口或地理面積。"
+  },
+  {
+    id: 403, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections", difficulty: "Medium",
+    question: "Under Hong Kong's 2025 Legislative Council electoral framework, how are the 90 seats distributed across the three components?",
+    options: [
+      "35 Geographical constituencies, 35 Functional constituencies, 20 Election Committee",
+      "20 Geographical constituencies (10 districts × 2 seats), 30 Functional constituencies, 40 Election Committee constituency",
+      "30 Geographical constituencies, 30 Functional constituencies, 30 Election Committee",
+      "45 Geographical constituencies and 45 Functional constituencies"
+    ],
+    answer: 1,
+    explanation: "Following electoral reform, the 90-seat LegCo comprises 40 Election Committee constituency seats, 30 Functional constituency seats, and 20 Geographical constituency seats (10 two-member districts).",
+    zhExplanation: "完善選舉制度後的90席立法會由三部分組成：40席選舉委員會界別、30席功能界別，以及20席地方選區（10個雙議席選區）。"
+  },
+  {
+    id: 404, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections", difficulty: "Medium",
+    question: "Which model of representation argues that elected representatives should exercise their own independent judgement on what best serves constituents, rather than simply following constituents' expressed wishes?",
+    options: [
+      "Delegate model",
+      "Trustee model",
+      "Mandate model",
+      "Descriptive resemblance model"
+    ],
+    answer: 1,
+    explanation: "The Trustee model holds that representatives are entrusted to deliberate and use their own informed judgement for the public good, whereas the Delegate model requires following constituents' direct instructions.",
+    zhExplanation: "「受託人模式」（Trustee model）主張議員應憑藉自身的專業與獨立判斷為選民謀求長遠利益，而非盲目跟從選民的即時指令（委任代表模式）。"
+  },
+  {
+    id: 405, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections", difficulty: "Hard",
+    question: "What is the crucial structural difference between a Mixed-Member Proportional (MMP) electoral system and a Parallel mixed system?",
+    options: [
+      "MMP uses only single-member districts, whereas Parallel uses only party lists",
+      "In MMP, the two components are linked so party-list seats compensate for district disproportionality; in a Parallel system, district and list seats are allocated separately without compensation",
+      "Parallel systems always produce exact national proportionality, whereas MMP never does",
+      "MMP prohibits voters from casting two votes"
+    ],
+    answer: 1,
+    explanation: "The defining feature of MMP is compensatory linkage: district wins count toward a party's total proportional entitlement, and list seats fill the gap. In a Parallel system, the two tiers operate independently without compensation.",
+    zhExplanation: "聯立制（MMP）的關鍵在於「補償機制」：地方選區贏得的議席會計入政黨的總比例配額，政黨名單議席用來填補比例落差；而並立制（Parallel）的兩部分則分開獨立計算，互不補償。"
+  },
+  {
+    id: 406, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections", difficulty: "Hard",
+    question: "In the November 2026 US midterm elections, news projections showed Democrats winning majorities in both the House and Senate while Republican Donald Trump remained President. What institutional condition did this create?",
+    options: [
+      "A parliamentary coalition government requiring Trump's immediate resignation",
+      "Divided government, where opposing parties control the presidency and Congress—increasing legislative constraints and oversight without replacing the president",
+      "Complete abolition of the presidential veto power",
+      "An automatic early presidential election in January 2027"
+    ],
+    answer: 1,
+    explanation: "Because the US presidency and Congress are elected separately, opposition majorities in Congress create 'divided government': the president remains in office and retains executive/veto powers, while Congress gains committee oversight, confirmation leverage, and legislative bargaining power.",
+    zhExplanation: "由於美國總統與國會分開選舉，反對黨控制國會形成「分立政府」（Divided government）：總統留任並保留行政與否決權，但國會獲得委員會調查監督權、人事任命審批權及立法制衡籌碼。"
+  },
+
+  // MODULE 5
+  {
+    id: 501, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements", difficulty: "Easy",
+    question: "How do 'sectional groups' differ from 'promotional groups'?",
+    options: [
+      "Sectional groups primarily defend the interests of their own members (e.g., trade unions), whereas promotional groups advance a broader cause or principle (e.g., environmental protection)",
+      "Sectional groups operate only outside government, whereas promotional groups are government ministries",
+      "Sectional groups never lobby lawmakers",
+      "Promotional groups are restricted exclusively to business corporations"
+    ],
+    answer: 0,
+    explanation: "Sectional groups represent specific economic or social sections and protect their members' self-interests (unions, chambers of commerce), while promotional (cause) groups campaign for broader ideals or public causes.",
+    zhExplanation: "「界別性利益集團」（Sectional groups）主要維護自身成員的切身利益（如工會、商會）；而「倡議性利益集團」（Promotional groups）則推動某項理念或公共事業（如環保、動物福利）。"
+  },
+  {
+    id: 502, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements", difficulty: "Easy",
+    question: "In Mancur Olson's collective action theory, what is the 'free-rider problem'?",
+    options: [
+      "Government officials travelling on public transport without paying fares",
+      "Individuals can enjoy the benefits of a collective outcome even if they do not pay dues, organise, or participate—discouraging voluntary action in large groups",
+      "Interest groups receiving unlimited public subsidies without auditing",
+      "Voters casting ballots in multiple constituencies"
+    ],
+    answer: 1,
+    explanation: "Olson pointed out that when a group seeks a public good (like cleaner air or higher industry wages), individuals benefit whether or not they contribute, creating an incentive to 'free ride' unless selective benefits are offered.",
+    zhExplanation: "Mancur Olson 指出，當群體爭取公共利益時，個人即使不出力或繳費也能坐享成果，導致「搭便車問題」（Free-rider problem），大群體因此較難自發組織，往往需要「選擇性誘因」來維繫。"
+  },
+  {
+    id: 503, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements", difficulty: "Medium",
+    question: "In the April 2024 KlimaSeniorinnen Schweiz ruling, why did the European Court of Human Rights uphold the association's claim while declaring the four individual applicants' complaints inadmissible?",
+    options: [
+      "Because individuals are never allowed to file cases at the ECtHR",
+      "Because the association met the conditions for legal standing to represent affected people under Articles 6 and 8, whereas the four individuals did not meet the Court's strict victim-status criteria",
+      "Because Switzerland is a member of the European Union",
+      "Because the four individuals withdrew their complaints before the hearing"
+    ],
+    answer: 1,
+    explanation: "The ECtHR (a Council of Europe court) ruled that the association had legal standing to bring climate-protection claims on behalf of older women under Articles 6 and 8, while the four individual applicants did not satisfy the separate individual victim-status threshold.",
+    zhExplanation: "歐洲人權法院（隸屬歐洲委員會而非歐盟）裁定該長者氣候協會符合代表受影響群體的「訴訟資格」（Legal standing），裁定瑞士違反《歐洲人權公約》第6及第8條；但四名個人申請人因未達嚴格的「受害者地位」門檻而不獲受理。"
+  },
+  {
+    id: 504, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements", difficulty: "Medium",
+    question: "What does 'venue-shopping' mean in the study of interest groups and social movements?",
+    options: [
+      "Renting luxury hotel ballrooms for annual charity galas",
+      "Taking a claim to an alternative institutional arena (such as a court or international body) when one channel is blocked or unresponsive",
+      "Switching political party membership every election",
+      "Purchasing advertisements across multiple television networks"
+    ],
+    answer: 1,
+    explanation: "Venue-shopping occurs when groups bypass blocked domestic executive or legislative channels and pursue their goals in a more receptive forum, such as domestic or international courts (as seen in the Swiss climate case).",
+    zhExplanation: "「場域選擇」（Venue-shopping）是指當某個政治渠道受阻或缺乏回應時，利益集團將訴求轉移至另一個更有利的制度平台（例如轉向司法機構或國際人權法院）。"
+  },
+  {
+    id: 505, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements", difficulty: "Hard",
+    question: "In the 2026 EU–Mercosur trade agreement case, what does the 'provisional application' of the interim trade agreement on 1 May 2026 signify?",
+    options: [
+      "That all European farmers withdrew their opposition and signed the treaty",
+      "That the trade arrangements operate before the wider partnership agreement has completed its full approval process—it is not the same as final ratification",
+      "That the European Parliament permanently vetoed all agricultural safeguards",
+      "That Mercosur countries became full member states of the European Union"
+    ],
+    answer: 1,
+    explanation: "Provisional application allows trade provisions to take effect before full ratification of the broader partnership is completed, illustrating how interest groups (European farmers) won additional safeguards (Feb 2026) without blocking the agreement entirely.",
+    zhExplanation: "「臨時適用」（Provisional application）是指在更廣泛的夥伴關係協議完成最終批准（Ratification）程序前，先行實施貿易安排；這顯示歐洲農民雖成功爭取額外保障條款，但並未完全阻止協議推進。"
+  },
+  {
+    id: 506, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements", difficulty: "Hard",
+    question: "From the New Right / public-choice perspective, what is 'rent-seeking' by organised interest groups?",
+    options: [
+      "Tenants campaigning for lower residential apartment rents",
+      "Using political lobbying to secure protected economic privileges or subsidies for a narrow group while spreading the costs across taxpayers or consumers",
+      "Governments leasing public land to environmental NGOs for free",
+      "Trade unions voluntarily reducing wages to fight inflation"
+    ],
+    answer: 1,
+    explanation: "Public-choice and New Right theorists argue that interest groups engage in rent-seeking when they extract concentrated regulatory or fiscal benefits through political pressure while dispersing the financial burden onto the wider public.",
+    zhExplanation: "新右派與公共選擇理論認為，「尋租行為」（Rent-seeking）是指利益集團透過政治游說為少數群體謀取受保護的經濟特權或補貼，同時將成本轉嫁給廣大納稅人或消費者。"
+  },
+
+  // MODULE 6
+  {
+    id: 601, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems", difficulty: "Easy",
+    question: "Which system of democratic government is defined by a fusion of executive and legislative branches where the Prime Minister depends on maintaining legislative confidence?",
+    options: [
+      "Presidential system",
+      "Parliamentary system",
+      "Absolute monarchy",
+      "Military junta"
+    ],
+    answer: 1,
+    explanation: "A parliamentary system features a fusion of powers: the head of government (Prime Minister) and cabinet emerge from the legislature and remain in office only so long as they retain the confidence of a parliamentary majority.",
+    zhExplanation: "「議會制」（Parliamentary system）以行政與立法「權力融合」為特徵，政府首腦（首相/總理）及內閣產生自議會，並必須維持議會多數的信任才能繼續執政。"
+  },
+  {
+    id: 602, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems", difficulty: "Easy",
+    question: "Which political scientist contrasted 'consensus democracy' (e.g., Switzerland, Belgium) with the 'majoritarian Westminster model' (e.g., the UK)?",
+    options: [
+      "Arend Lijphart",
+      "Juan Linz",
+      "Mancur Olson",
+      "Larry Diamond"
+    ],
+    answer: 0,
+    explanation: "Arend Lijphart developed the distinction between majoritarian (Westminster) democracies, which concentrate power in single-party majorities, and consensus democracies, which share power through coalitions, PR, and federalism.",
+    zhExplanation: "政治學家 Arend Lijphart 提出了「多數決西敏制民主」（權力集中於單一政黨多數）與「共識型民主」（透過聯合政府、比例代表制與聯邦制分享權力，如瑞士、比利時）的經典對比。"
+  },
+  {
+    id: 603, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems", difficulty: "Medium",
+    question: "Why is party discipline generally much stronger in parliamentary systems than in presidential systems?",
+    options: [
+      "Because parliamentary MPs are appointed by the Supreme Court",
+      "Because a governing party's survival in office depends on its MPs voting as a cohesive bloc to survive confidence votes",
+      "Because presidential systems outlaw political parties inside Congress",
+      "Because parliamentary legislators serve 20-year fixed terms"
+    ],
+    answer: 1,
+    explanation: "In parliamentary systems, voting against the government on major bills or confidence motions can bring down the Prime Minister and trigger snap elections, incentivising strict party discipline. In presidential systems, legislators have fixed terms independent of the president.",
+    zhExplanation: "在議會制下，執政黨議員若在重要法案或不信任動議中倒戈，可能導致政府倒台並觸發提前大選，因此黨紀極為嚴格；而總統制下議員任期固定且獨立於總統，黨紀相對鬆散。"
+  },
+  {
+    id: 604, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems", difficulty: "Medium",
+    question: "How is the cabinet typically composed in a presidential system such as the United States?",
+    options: [
+      "Cabinet Secretaries are sitting members of the House of Representatives",
+      "Cabinet Secretaries are appointed by the President (often subject to legislative confirmation) and are not sitting members of the legislature",
+      "Cabinet ministers are chosen randomly from civil service clerks",
+      "The opposition party automatically appoints half of the cabinet"
+    ],
+    answer: 1,
+    explanation: "To maintain strict separation of powers, presidential cabinet members cannot simultaneously sit in the legislature; they are appointed by the president (with Senate confirmation in the US).",
+    zhExplanation: "為維持嚴格的權力分立，總統制下的內閣部長由總統任命（在美國需經參議院確認），且通常不得兼任國會議員。"
+  },
+  {
+    id: 605, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems", difficulty: "Hard",
+    question: "According to Juan Linz's critique of presidentialism, why are presidential systems more vulnerable to democratic breakdown?",
+    options: [
+      "Because presidents can dissolve Congress whenever opinion polls drop",
+      "Because fixed terms and dual legitimacy create a winner-take-all zero-sum game where losing leaves opponents out of power for years, potentially incentivizing anti-democratic actions",
+      "Because presidential systems always use proportional representation",
+      "Because presidents have no constitutional authority over foreign policy"
+    ],
+    answer: 1,
+    explanation: "Juan Linz argued that fixed terms make presidential elections high-stakes zero-sum contests with no flexible mechanism to replace a failing leader mid-term, while dual democratic mandates (president vs legislature) can cause paralysing deadlocks (e.g., Peru 1992).",
+    zhExplanation: "Juan Linz 認為總統制的固定任期使選舉成為「贏者全拿」的零和博弈，缺乏靈活的中途換人機制，加上總統與國會各有民意授權（雙重認受性），容易引發僵局甚至誘發反民主政變。"
+  },
+  {
+    id: 606, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems", difficulty: "Hard",
+    question: "What do comparative empirical studies reveal about economic growth and legislative success across parliamentary and presidential systems?",
+    options: [
+      "Parliamentary systems consistently achieve double the GDP growth rate of presidential systems",
+      "There is no significant difference in average economic growth between the two systems, and partisan control (unified majority vs divided/coalition) often shapes legislative passage more than the formal regime type alone",
+      "Presidential systems pass over 95% of all bills regardless of which party controls Congress",
+      "Parliamentary systems never experience policy reversals or leadership instability"
+    ],
+    answer: 1,
+    explanation: "Empirical evidence shows no significant difference in average economic growth (e.g., US vs Germany in the 2010s), and demonstrates that partisan alignment (such as Brazil under Lula with a majority vs divided US Congress) is decisive for legislative success.",
+    zhExplanation: "實證研究顯示，議會制與總統制在平均經濟增長上並無顯著差異；而政黨控制權（單一多數執政抑或分立政府/多黨聯合）對法案通過率的影響，往往比單純的憲制類型更為關鍵。"
+  },
+
+  // MODULE 7
+  {
+    id: 701, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State", difficulty: "Easy",
+    question: "What is the fundamental distinction between 'global governance' and 'global government'?",
+    options: [
+      "Global governance refers to cooperative arrangements, rules, and institutions managing cross-border issues among states and non-state actors; there is no overarching global government",
+      "Global government is the official name of the United Nations General Assembly",
+      "Global governance applies only to private corporations, whereas global government regulates states",
+      "They are identical synonyms"
+    ],
+    answer: 0,
+    explanation: "There is no single sovereign world government. Instead, 'global governance' describes the network of treaties, international organisations, standards, and actors that coordinate responses to shared transnational problems.",
+    zhExplanation: "世界上並不存在凌駕各國的「世界政府」（Global government）；「全球治理」（Global governance）是指主權國家、國際組織與非國家行為體透過條約、規則與標準共同管理跨境問題的機制。"
+  },
+  {
+    id: 702, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State", difficulty: "Easy",
+    question: "In the UN Security Council, how many affirmative votes are required to adopt a substantive resolution, and does a permanent member's abstention count as a veto?",
+    options: [
+      "At least 9 affirmative votes out of 15 with no permanent-member veto; an abstention is NOT a veto",
+      "All 15 members must vote yes; any abstention blocks the resolution",
+      "A simple majority of 8 votes; only the Secretary-General holds a veto",
+      "At least 12 votes; an abstention automatically counts as a negative vote"
+    ],
+    answer: 0,
+    explanation: "Substantive Security Council resolutions require at least 9 affirmative votes out of 15 members and no negative vote (veto) from any of the five permanent members. Under established practice, a permanent member's abstention does not block adoption.",
+    zhExplanation: "聯合國安理會實質性決議需獲得15個理事國中至少9票贊成，且5個常任理事國均未投反對票（否決權）；常任理事國棄權並不構成否決。"
+  },
+  {
+    id: 703, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State", difficulty: "Medium",
+    question: "What is the institutional status of the WTO Appellate Body as of November 2026?",
+    options: [
+      "It has been permanently abolished and all WTO trade rules have been cancelled",
+      "It remains unable to hear appeals due to lacking the required quorum since December 2019, although dispute panels and alternative arbitration arrangements continue",
+      "It now enforces binding global climate taxes on all member states",
+      "It hears appeals exclusively from the International Monetary Fund"
+    ],
+    answer: 1,
+    explanation: "The WTO's 2026 report notes that while the Appellate Body remains paralysed without a quorum since December 2019, panel proceedings, negotiated settlements, and alternative arbitration continue—showing weakened enforcement rather than total collapse.",
+    zhExplanation: "截至2026年11月，世貿組織（WTO）上訴機構自2019年12月起仍因法定人數不足而無法審理上訴，但專家組（Panel）程序、協商解決及替代仲裁機制仍在運作——執法削弱並不等於規則消失。"
+  },
+  {
+    id: 704, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State", difficulty: "Medium",
+    question: "Under the WHO Pandemic Agreement (main text adopted May 2025), when does the agreement enter into force legally?",
+    options: [
+      "Immediately on the day the World Health Assembly votes on the draft text",
+      "30 days after 60 countries have formally ratified it, following completion of remaining annexes (such as the PABS Annex)",
+      "Only after every country in the world abolishes its national health ministry",
+      "Automatically on 1 January 2026 without national parliamentary approval"
+    ],
+    answer: 1,
+    explanation: "Adoption of an international text is not entry into force. After finalising remaining rules (such as the PABS Annex targeted for May 2027), the agreement enters into force 30 days after 60 states formally ratify it.",
+    zhExplanation: "通過協議文本並不等於正式生效。在完成剩餘附件（如目標於2027年5月完成的PABS附件）談判後，該協議須待60個國家正式批准（Ratification）滿30天後方具法律約束力。"
+  },
+  {
+    id: 705, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State", difficulty: "Hard",
+    question: "Which sequence accurately matches the contrasting political outcomes of the 2024–2026 Gen Z youth protests in Kenya, Nepal, and Madagascar?",
+    options: [
+      "Kenya: military coup; Nepal: tax bill abandoned; Madagascar: democratic election landslide",
+      "Kenya: policy reversal (Finance Bill abandoned); Nepal: PM resignation followed by March 2026 election landslide; Madagascar: president fled followed by October 2025 military coup and AU suspension",
+      "All three countries transitioned immediately into federal parliamentary democracies",
+      "None of the three protests resulted in any policy or leadership change"
+    ],
+    answer: 1,
+    explanation: "The three cases illustrate divergent outcomes: Kenya achieved a policy reversal (withdrawal of the Finance Bill); Nepal experienced PM Oli's resignation and a March 2026 election landslide for Rastriya Swatantra Party; Madagascar saw President Rajoelina flee and an Oct 2025 military coup.",
+    zhExplanation: "這三個案例展現了Z世代抗議的不同結局：肯尼亞實現政策逆轉（撤回《財政法案》）；尼泊爾總理奧利辭職並於2026年3月大選實現政黨輪替；馬達加斯加總統逃亡後於2025年10月發生軍事政變並遭非盟暫停會籍。"
+  },
+  {
+    id: 706, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State", difficulty: "Hard",
+    question: "Which international relations theoretical perspective emphasizes how shared ideas, identities, and norms—such as concepts of 'historical responsibility' and a 'just transition'—shape what states consider acceptable in climate negotiations?",
+    options: [
+      "Realism",
+      "Constructivism",
+      "Classical Mercantilism",
+      "Pluralist Elite Theory"
+    ],
+    answer: 1,
+    explanation: "Constructivism focuses on how ideas, norms, and identities constitute state interests and define legitimate behaviour—explaining how debates over fairness and a 'just transition' shape climate negotiations like COP31.",
+    zhExplanation: "「建構主義」（Constructivism）關注觀念、認同與規範如何塑造國家利益及界定正當行為——例如「歷史責任」與「公正轉型」等規範觀念如何影響COP31氣候談判。"
+  }
+];
+
+// =========================================================================
+// DATA: 56 CONCEPT FLASHCARDS (8 PER MODULE ACROSS ALL 7 MODULES)
+// =========================================================================
+const FLASHCARDS = [
+  // MODULE 1 (8)
+  {
+    id: 1, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Formal vs. Informal Institutions",
+    zhTerm: "正式與非正式制度",
+    enDef: "Institutions are the rules and structures shaping political behaviour. Formal institutions include codified constitutions, laws, standing orders, and official procedures; informal institutions include conventions, established expectations, organisational culture, and routine practices.",
+    zhDef: "制度是塑造政治行為的規則與結構。正式制度包括成文憲法、法律、議事規則及官方程序；非正式制度則包括慣例、既定期望、組織文化及日常運作習慣。"
+  },
+  {
+    id: 2, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Path Dependence",
+    zhTerm: "路徑依賴",
+    enDef: "An institutional concept explaining how earlier institutional choices and historical commitments create self-reinforcing patterns that make later structural change difficult or costly.",
+    zhDef: "一種制度分析概念，解釋早期的制度選擇與歷史路徑如何形成自我強化效應，使日後的制度變革變得困難或代價高昂。"
+  },
+  {
+    id: 3, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Principal–Agent Concept",
+    zhTerm: "委託—代理概念",
+    enDef: "Political leaders (principals) delegate policy implementation to bureaucratic officials (agents) to utilise their expertise. This creates an information asymmetry problem, making it difficult for principals to verify whether agents act strictly as intended.",
+    zhDef: "政治領導人（委託人）將政策執行委託予官僚機構（代理人）以運用其專業知識，但由此產生資訊不對稱，使委託人難以完全監督代理人是否按原意執行政策。"
+  },
+  {
+    id: 4, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Fusion vs. Separation of Powers",
+    zhTerm: "權力融合與權力分立",
+    enDef: "Fusion of powers (parliamentary systems) integrates the executive into the legislature so government survival depends on legislative confidence. Separation of powers (presidential systems) divides executive and legislative mandates into independent branches with fixed terms.",
+    zhDef: "「權力融合」（議會制）將行政機關嵌入立法機關，政府存續取決於議會信任；「權力分立」（總統制）則使行政與立法各自擁有獨立民意授權與固定任期。"
+  },
+  {
+    id: 5, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Executive-Led System (HKSAR)",
+    zhTerm: "行政主導制（香港特區）",
+    enDef: "Under the Basic Law, the Chief Executive is head of both the HKSAR and its Government, initiates policies, budgets, and government bills, and is not dependent on parliamentary confidence. Analytically specific to HK rather than a universal fourth regime type.",
+    zhDef: "根據《基本法》，行政長官身兼特區首長與政府首長，主導政策、預算及政府法案提案，其任期不取決於立法會信任投票。這是針對香港的分析概念，而非普世第四種政體類型。"
+  },
+  {
+    id: 6, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Basic Law Article 74",
+    zhTerm: "《基本法》第七十四條",
+    enDef: "Constitutional rule restricting LegCo Members' private bills: Members may not introduce bills relating to public expenditure, political structure, or government operation, and require the Chief Executive's written consent before introducing bills relating to government policies.",
+    zhDef: "限制立法會議員提出私人法案的憲制條文：議員不得提出涉及公共開支、政治體制或政府運作的法案；凡涉及政府政策者，提出前須獲行政長官書面同意。"
+  },
+  {
+    id: 7, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "Street-Level Bureaucracy",
+    zhTerm: "基層官僚",
+    enDef: "Coined by Michael Lipsky: frontline public officials (police, teachers, social workers) effectively make policy on the ground when they interpret general rules, prioritise cases, and exercise discretion under limited time and resources.",
+    zhDef: "由 Michael Lipsky 提出：前線公職人員（如警察、教師、社工）在時間與資源有限下詮釋一般規則、排列個案優次並行使自由裁量權時，實質上在現場塑造了政策結果。"
+  },
+  {
+    id: 8, moduleId: 1, moduleName: "Module 1: Executive, Legislature & Bureaucracy",
+    enTerm: "State Capacity",
+    zhTerm: "國家能力",
+    enDef: "The ability of a state to formulate decisions, mobilise resources, coordinate organisations, and implement policy effectively across its territory. Comprises three dimensions: analytical capacity, operational capacity, and political capacity.",
+    zhDef: "國家制定決策、動員資源、協調組織並在其領土內有效執行政策的能力，包含三個維度：分析能力、執行運作能力與政治能力。"
+  },
+
+  // MODULE 2 (8)
+  {
+    id: 9, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Constitutionalism",
+    zhTerm: "憲政主義",
+    enDef: "While a constitution sets out the basic rules of public power, constitutionalism means that public power is effectively constrained in practice by those constitutional rules, preventing arbitrary rule.",
+    zhDef: "憲法訂明公共權力的基本規則，而「憲政主義」則指公共權力在實踐中真正受到憲法規則的有效約束，從而防止專斷統治。"
+  },
+  {
+    id: 10, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Separation of Powers vs. Checks and Balances",
+    zhTerm: "權力分立與制衡",
+    enDef: "Separation of powers divides core functions across legislature (lawmaking), executive (administration), and judiciary (adjudication). Checks and balances equip each branch with constitutional mechanisms to restrain overreach by the others.",
+    zhDef: "「權力分立」將立法、行政、司法職能劃分予不同機關；「制衡」則賦予各機關相互約束的憲制機制，以防止任何一方權力過度膨脹。"
+  },
+  {
+    id: 11, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Rule by Law vs. Rule of Law",
+    zhTerm: "以法治國與法治",
+    enDef: "Under rule by law, the government uses law as an instrument to direct and control society. Under rule of law, the government itself is subject to legal limits enforced by accessible, predictable rules, fair procedures, and independent courts.",
+    zhDef: "「以法治國」（Rule by law）指政府以法律作為管治社會的工具；「法治」（Rule of law）則指政府本身亦受法律約束，須遵守公開可預期的法律、公平程序及獨立法院的裁決。"
+  },
+  {
+    id: 12, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Judicial Review",
+    zhTerm: "司法覆核",
+    enDef: "A court procedure examining whether a public body's decision is lawful, rational, and procedurally proper. It asks 'Is this decision lawful?' rather than 'Is this the best policy?' (Must normally be filed within 3 months in HK).",
+    zhDef: "法院審查公共機構的決定是否合法、合理及符合程序公義的程序。它審查「決定是否合法」而非「政策是否最理想」（在香港一般須於三個月內提出）。"
+  },
+  {
+    id: 13, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Natural Justice",
+    zhTerm: "自然公正原則",
+    enDef: "Core procedural fairness standards in administrative law requiring an unbiased decision-maker (rule against bias) and a fair opportunity for affected parties to be heard before an adverse decision is made.",
+    zhDef: "行政法中的核心程序公義標準，包括決策者必須公正無偏（避免偏私原則），以及受影響一方在不利決定作出前享有陳詞與申辯的公平機會。"
+  },
+  {
+    id: 14, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Standing to Sue (Locus Standi)",
+    zhTerm: "起訴資格（訴訟地位）",
+    enDef: "The legal requirement that an applicant must demonstrate a sufficient, direct interest in the matter being challenged before a court will grant leave to bring a judicial review or legal claim.",
+    zhDef: "申請人在法院批出司法覆核許可或受理訴訟前，必須證明自己與所挑戰的決定之間存在足夠且直接的利害關係。"
+  },
+  {
+    id: 15, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Final Adjudication vs. Interpretation (Basic Law Art. 82 & 158)",
+    zhTerm: "終審權與解釋權（《基本法》第82及158條）",
+    enDef: "Illustrated by the 1999 right-of-abode cases: under Art. 82, HK's Court of Final Appeal holds final adjudication ('Who wins this specific case?'), whereas under Art. 158, the NPCSC holds authoritative interpretation power ('What does this Basic Law provision mean for subsequent cases?').",
+    zhDef: "1999年居港權案所體現的區分：根據第82條，終審法院享有「終審權」（裁決特定個案中哪一方勝訴）；根據第158條，全國人大常委會享有「解釋權」（界定條文涵義並適用於日後案件）。"
+  },
+  {
+    id: 16, moduleId: 2, moduleName: "Module 2: Constitutions, Courts & Judiciary",
+    enTerm: "Democratic Centralism (PRC Constitution Art. 3)",
+    zhTerm: "民主集中制（中國憲法第3條）",
+    enDef: "The organisational principle of Chinese Mainland state institutions under PRC Constitution Article 3: people's congresses are democratically elected and responsible to the people, while state administrative, supervisory, judicial, and procuratorial organs are created by and accountable to them.",
+    zhDef: "《中華人民共和國憲法》第3條規定的國家機構組織原則：各級人民代表大會由民主選舉產生、對人民負責，國家行政、監察、審判與檢察機關均由人大產生並對其負責。"
+  },
+
+  // MODULE 3 (8)
+  {
+    id: 17, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Regime vs. State vs. Government",
+    zhTerm: "政體、國家與政府",
+    enDef: "State = enduring political organisation with sovereignty over territory and people; Regime = fundamental rules and institutions determining how power is accessed and exercised (e.g., democratic vs authoritarian); Government = particular leadership holding office at a given time.",
+    zhDef: "「國家」是擁有領土與主權的持久政治組織；「政體」是決定權力如何獲取與行使的根本規則（如民主或威權）；「政府」則是指特定時期執政的領導班子。"
+  },
+  {
+    id: 18, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Direct vs. Representative Democracy",
+    zhTerm: "直接民主與代議民主",
+    enDef: "In direct democracy, citizens vote directly on laws and policies (e.g., Swiss referenda and initiatives). In representative democracy, citizens elect officials to deliberate and make public decisions on their behalf (e.g., Japan, USA).",
+    zhDef: "「直接民主」由公民直接就法律與政策投票（如瑞士公投）；「代議民主」則由公民選出代表代為審議並作出公共決策（如日本、美國）。"
+  },
+  {
+    id: 19, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Liberal vs. Illiberal Democracy",
+    zhTerm: "自由民主與非自由民主",
+    enDef: "Liberal democracy combines free and fair elections with the rule of law, separation of powers, civil liberties, and independent media. Illiberal democracy holds competitive elections but erodes constitutional checks, judicial independence, and minority rights (e.g., Hungary, Poland, India).",
+    zhDef: "「自由民主」結合自由公平選舉與法治、權力分立、公民自由及獨立傳媒；「非自由民主」雖保留選舉，卻削弱憲制制衡、司法獨立與少數群體權利（如匈牙利、波蘭、印度）。"
+  },
+  {
+    id: 20, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Polity IV / Polity 5 Scale",
+    zhTerm: "政體指數（Polity IV / 5）",
+    enDef: "A dataset measuring regime authority on a 21-point scale from -10 to +10: +10 Full Democracy; +6 to +9 Democracy; +1 to +5 Open Anocracy; -5 to 0 Closed Anocracy; and -10 to -6 Autocracy.",
+    zhDef: "以-10至+10共21級衡量政體性質的數據庫：+10為完全民主；+6至+9為民主；+1至+5為開放式無體制政體；-5至0為封閉式無體制政體；-10至-6為專制政體。"
+  },
+  {
+    id: 21, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Polyarchy & Pluralism",
+    zhTerm: "多元政體與多元主義",
+    enDef: "Developed by Robert Dahl: 'polyarchy' describes modern representative democracies characterised by high inclusiveness (universal suffrage) and public contestation, where political power is dispersed among multiple competing interest groups rather than a single elite.",
+    zhDef: "由 Robert Dahl 提出：「多元政體」（Polyarchy）指具備高度包容性（普及選舉權）與公開競爭的現代代議民主，權力分散於多個競爭性群體而非由單一精英壟斷。"
+  },
+  {
+    id: 22, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Iron Law of Oligarchy",
+    zhTerm: "寡頭鐵律",
+    enDef: "Formulated by elite theorist Robert Michels (building on Pareto and Mosca): all complex organisations, including ostensibly democratic political parties and trade unions, inevitably develop into rule by a small leadership elite.",
+    zhDef: "由精英理論家 Robert Michels 提出：所有大型複雜組織（包括表面上民主的政黨與工會）最終都不可避免地演變為由少數領導精英統治的寡頭結構。"
+  },
+  {
+    id: 23, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Co-optation Theory",
+    zhTerm: "吸納理論",
+    enDef: "An authoritarian survival strategy in which regimes incorporate potential opposition figures, social elites, or business groups into state-sanctioned institutions and patronage networks to neutralise dissent (e.g., China's United Front, Iran's Guardian Council).",
+    zhDef: "威權政體的一種維穩策略，透過將潛在反對派、社會精英或商界納入官方認可的制度與利益分配網絡中，從而化解異見（例如中國的統一戰線、伊朗的憲法監護委員會）。"
+  },
+  {
+    id: 24, moduleId: 3, moduleName: "Module 3: Democracy & Authoritarianism",
+    enTerm: "Democratic Backsliding",
+    zhTerm: "民主倒退",
+    enDef: "The gradual, incremental weakening of democratic institutions, checks and balances, media freedom, electoral fairness, and civil liberties—frequently initiated by democratically elected leaders using seemingly legal reforms.",
+    zhDef: "民主制度、制衡機制、新聞自由、選舉公平性與公民權利的漸進式削弱——通常由民選領導人透過看似合法的修法或行政手段逐步推動。"
+  },
+
+  // MODULE 4 (8)
+  {
+    id: 25, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Interest Aggregation",
+    zhTerm: "利益聚合",
+    enDef: "A core function of political parties: combining diverse, often competing citizen demands into a coherent, manageable electoral programme through prioritisation, negotiation, and compromise.",
+    zhDef: "政黨的核心功能之一：透過排列優次、協商與妥協，將社會上多元甚至互相衝突的訴求整合成一套連貫可行的競選政綱。"
+  },
+  {
+    id: 26, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Party Discipline",
+    zhTerm: "政黨紀律",
+    enDef: "Organisational expectations, incentives, and sanctions encouraging elected representatives to vote and act in line with their party's collective position—justified partly by the mandate model of representation.",
+    zhDef: "促使民選議員在投票與行動上跟隨所屬政黨一致立場的組織規範、誘因與懲處機制——其正當性部分源自「授權模式」代議理論。"
+  },
+  {
+    id: 27, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Divided Government vs. Coalition Government",
+    zhTerm: "分立政府與聯合政府",
+    enDef: "Divided government occurs in separation-of-powers systems when different parties control the presidency and at least one legislative chamber (e.g., US after Nov 2026 midterms). Coalition government occurs when two or more parties share cabinet office in a parliament.",
+    zhDef: "「分立政府」見於權力分立體制，指不同政黨分別控制總統職位與至少一個國會兩院（如2026年中期選舉後的美國）；「聯合政府」則指兩個或以上政黨在議會制下共同組成內閣執政。"
+  },
+  {
+    id: 28, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Trustee vs. Delegate Model",
+    zhTerm: "受託人模式與委任代表模式",
+    enDef: "Under the Trustee model, representatives use independent judgement to serve constituents' long-term interests. Under the Delegate model, representatives act as mouthpieces following constituents' expressed instructions.",
+    zhDef: "「受託人模式」主張議員憑藉獨立判斷為選民謀求最佳利益；「委任代表模式」則要求議員嚴格遵從選民明確表達的意願與指示行事。"
+  },
+  {
+    id: 29, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Mandate vs. Resemblance Model",
+    zhTerm: "授權模式與相似性模式",
+    enDef: "The Mandate model holds that winning an election authorises a party to implement its campaign manifesto. The Resemblance model argues that legislatures should mirror society's social diversity (descriptive vs substantive representation).",
+    zhDef: "「授權模式」認為勝選賦予政黨落實其競選政綱的授權；「相似性模式」則主張議會組成應反映社會的人口與群體多元性（區分「描述性代表」與「實質性代表」）。"
+  },
+  {
+    id: 30, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "First Past the Post (FPTP / Single-Member Plurality)",
+    zhTerm: "單議席相對多數制（領先者當選）",
+    enDef: "An electoral system where each district elects one representative and the candidate with the most votes (a plurality) wins—even without an absolute majority (&gt;50%). Often produces disproportional national seat-to-vote ratios.",
+    zhDef: "每個選區選出一名代表，獲得最多選票（相對多數）的候選人即告當選，無需取得過半數（絕對多數）選票。此制度常導致全國得票率與議席比例出現較大落差。"
+  },
+  {
+    id: 31, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Mixed-Member Proportional (MMP) vs. Parallel System",
+    zhTerm: "聯立制與並立制",
+    enDef: "Both combine district seats and party-list seats. In MMP, the tiers are linked so list seats compensate for disproportional district results. In a Parallel system, the two tiers operate separately with no compensatory correction.",
+    zhDef: "兩者均結合地方選區議席與政黨名單議席。「聯立制」（MMP）將兩者掛鉤，以名單議席補償地方選區的比例偏差；「並立制」（Parallel）則將兩部分分開獨立計算，不設補償機制。"
+  },
+  {
+    id: 32, moduleId: 4, moduleName: "Module 4: Parties, Representation & Elections",
+    enTerm: "Retrospective vs. Prospective Voting",
+    zhTerm: "回顧性投票與前瞻性評估",
+    enDef: "Two mechanisms within the rational-choice voting model: retrospective voting rewards or punishes incumbents based on their past performance record, while prospective evaluation compares parties' future policy promises.",
+    zhDef: "理性選擇投票模式下的兩種機制：「回顧性投票」根據執政者過去的政績表現給予獎懲；「前瞻性評估」則比較各候選人或政黨對未來的政策承諾。"
+  },
+
+  // MODULE 5 (8)
+  {
+    id: 33, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Interest Group vs. Social Movement vs. Civil Society",
+    zhTerm: "利益集團、社會運動與公民社會",
+    enDef: "An interest group is an organised association seeking to influence specific policies without seeking governing office; a social movement is a looser, broader network pursuing wider social change; civil society is the wider arena of voluntary associations independent of the state.",
+    zhDef: "「利益集團」是旨在影響特定政策但不尋求執政的組織；「社會運動」是追求廣泛社會變革、組織較鬆散的網絡；「公民社會」則是獨立於國家之外的自願結社總體領域。"
+  },
+  {
+    id: 34, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Sectional vs. Promotional Groups",
+    zhTerm: "界別性團體與倡議性團體",
+    enDef: "Sectional groups defend the material or professional interests of their own members (trade unions, chambers of commerce, professional bodies). Promotional groups advance a broader cause, value, or principle (environment, civil liberties, animal welfare).",
+    zhDef: "「界別性團體」主要維護自身成員的經濟或專業利益（如工會、商會、專業團體）；「倡議性團體」則推動某項公共理念或價值原則（如環保、公民自由、動物權益）。"
+  },
+  {
+    id: 35, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Insider vs. Outsider Groups",
+    zhTerm: "體制內團體與體制外團體",
+    enDef: "Insider groups enjoy regular, privileged access to policymakers through official consultations and advisory bodies. Outsider groups lack privileged access, reject institutional compromises, or rely on public campaigning and mobilisation.",
+    zhDef: "「體制內團體」透過官方諮詢與顧問架構享有定期且受重視的決策接觸渠道；「體制外團體」缺乏此類渠道、拒絕體制妥協，或主要依靠公眾運動與社會動員施壓。"
+  },
+  {
+    id: 36, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Free-Rider Problem & Selective Benefits",
+    zhTerm: "搭便車問題與選擇性誘因",
+    enDef: "Mancur Olson's collective-action insight: because people can enjoy collective public goods without contributing, large groups struggle to organise unless they offer 'selective benefits' (private perks, insurance, discounts) restricted to active members.",
+    zhDef: "Mancur Olson 的集體行動理論：由於人們不付出也能享受公共利益，大型群體難以自發組織，除非向付費或參與成員提供專屬的「選擇性誘因」（如專業保險、資訊或福利）。"
+  },
+  {
+    id: 37, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Corporatism",
+    zhTerm: "統合主義（法團主義）",
+    enDef: "A system incorporating selected organised interests directly into policy formulation and implementation. Democratic corporatism features tripartite bargaining among state, employers, and unions; authoritarian corporatism subordinates groups to state control.",
+    zhDef: "將特定組織化利益直接納入政策制定與執行過程的體制。民主統合主義體現為政府、僱主與工會的三方協商；威權統合主義則將社會團體置於國家控制之下。"
+  },
+  {
+    id: 38, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Rent-Seeking",
+    zhTerm: "尋租行為",
+    enDef: "A New Right / public-choice critique describing how organised interest groups use political lobbying to secure protected economic benefits, subsidies, or regulatory barriers while spreading the financial costs across taxpayers or consumers.",
+    zhDef: "新右派與公共選擇理論的批判概念，指利益集團透過政治游說獲取受保護的經濟特權、補貼或市場壁壘，同時將成本分散轉嫁予納稅人或消費者。"
+  },
+  {
+    id: 39, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Regulatory Capture",
+    zhTerm: "監管俘獲",
+    enDef: "A risk of close insider consultation where regulatory agencies become overly dependent on the information, expertise, or interests of the very industry they are supposed to regulate, compromising the public interest.",
+    zhDef: "密切的體制內游說帶來的風險，指監管機構過度依賴被監管行業提供的資訊與專業知識，導致監管決策偏向該行業利益而損害公眾利益。"
+  },
+  {
+    id: 40, moduleId: 5, moduleName: "Module 5: Interest Groups, Civil Society & Movements",
+    enTerm: "Venue-Shopping",
+    zhTerm: "場域選擇（轉換訴求渠道）",
+    enDef: "A strategic tactic where interest groups shift their campaign to an alternative institutional arena (such as courts or international human-rights tribunals) when domestic executive or legislative channels are blocked—illustrated by KlimaSeniorinnen Schweiz at the ECtHR.",
+    zhDef: "當國內行政或立法渠道受阻時，利益集團將訴求轉移至另一個更有利的制度平台（如法院或國際人權法庭）的策略——例如瑞士長者氣候協會轉向歐洲人權法院提出訴訟。"
+  },
+
+  // MODULE 6 (8)
+  {
+    id: 41, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Dual Executive vs. Single Executive",
+    zhTerm: "雙元行政首長與一元行政首長",
+    enDef: "Parliamentary systems feature a dual executive separating a symbolic head of state (monarch or ceremonial president) from an executive head of government (Prime Minister). Presidential systems combine both roles in a single directly elected President.",
+    zhDef: "議會制採用「雙元行政首長」，將象徵性的國家元首（君主或禮儀性總統）與掌握實權的政府首腦（首相/總理）分開；總統制則由民選總統一人兼任兩職（一元行政首長）。"
+  },
+  {
+    id: 42, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Vote of No Confidence vs. Impeachment",
+    zhTerm: "不信任投票與彈劾",
+    enDef: "In parliamentary systems, a vote of no confidence is a political mechanism allowing a legislative majority to swiftly remove the PM and cabinet. In presidential systems, impeachment is a rare, complex legal-constitutional process requiring supermajorities to remove a president for serious misconduct.",
+    zhDef: "議會制下的「不信任投票」是政治問責機制，議會多數可隨時罷免首相及內閣；總統制下的「彈劾」則是罕見且繁複的憲制法律程序，須針對嚴重違法行為並獲絕對多數方能罷免總統。"
+  },
+  {
+    id: 43, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Elective Dictatorship",
+    zhTerm: "民選獨裁",
+    enDef: "A critique of majoritarian parliamentary systems (e.g., UK under Thatcher or Johnson's 2019 prorogation) where a disciplined single-party majority allows the Prime Minister and cabinet to dominate Parliament with weak institutional checks.",
+    zhDef: "對多數決議會制的批判概念（如戴卓爾夫人時期或2019年約翰遜休會爭議），指當執政黨在議會擁有嚴明紀律的多數席位時，首相與內閣可主導立法並削弱議會制衡。"
+  },
+  {
+    id: 44, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Imperial Presidency",
+    zhTerm: "帝王式總統",
+    enDef: "A concern in presidential systems when the chief executive expands unilateral powers—through executive orders, agency purges, or weakened oversight—beyond traditional constitutional checks and balances (e.g., debates around Trump in 2025).",
+    zhDef: "總統制下的一種隱憂，指總統透過行政命令、整肅獨立機構或削弱國會監督等方式大幅擴張單邊權力，突破傳統憲制制衡（如2025年圍繞特朗普政府的討論）。"
+  },
+  {
+    id: 45, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Consensus vs. Majoritarian Democracy (Lijphart)",
+    zhTerm: "共識型民主與多數決民主",
+    enDef: "Arend Lijphart's typology: consensus democracies (Switzerland, Belgium, Germany) disperse power via multiparty coalitions, PR, federalism, and strong courts; majoritarian 'Westminster' systems (UK) concentrate power in single-party cabinets.",
+    zhDef: "Arend Lijphart 的民主分類：「共識型民主」（瑞士、比利時、德國）透過多黨聯合政府、比例代表制、聯邦制與強大法院分散權力；「多數決西敏制」（英國）則將權力集中於單一執政黨內閣。"
+  },
+  {
+    id: 46, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Semi-Presidential System",
+    zhTerm: "半總統制",
+    enDef: "A hybrid constitutional model combining a directly elected president with a prime minister and cabinet who remain accountable to the legislature (e.g., France, Russia, Taiwan). Power balance shifts depending on whether president and parliament align.",
+    zhDef: "結合直接民選總統與須向議會負責的總理及內閣的混合憲制模式（如法國、俄羅斯、台灣）。行政權力重心會隨總統與議會多數是否屬同一政黨而變化。"
+  },
+  {
+    id: 47, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Autogolpe (Self-Coup)",
+    zhTerm: "自我政變",
+    enDef: "When a democratically elected leader unlawfully dissolves the legislature, suspends the constitution, and concentrates dictatorial power in the executive—illustrated by President Alberto Fujimori in Peru (1992) and cited in Juan Linz's critique of presidentialism.",
+    zhDef: "民選國家領導人非法解散國會、中止憲法並將獨裁權力集中於行政機關的行為——例如1992年秘魯總統藤森謙也（Fujimori）發動的自我政變，常被引用作為 Juan Linz 批判總統制的例證。"
+  },
+  {
+    id: 48, moduleId: 6, moduleName: "Module 6: Parliamentary vs. Presidential Systems",
+    enTerm: "Legislative Gridlock",
+    zhTerm: "立法僵局",
+    enDef: "A recurring risk in presidential systems under divided government where the president and opposing legislative majorities block each other's initiatives, causing policy paralysis (e.g., stalled US immigration reform and DREAM Act).",
+    zhDef: "總統制在「分立政府」下常見的風險，指總統與反對黨控制的國會互相否決對方提案，導致重大政策陷入停滯（如美國《夢想法案》及移民改革多次受阻）。"
+  },
+
+  // MODULE 7 (8)
+  {
+    id: 49, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "Nation vs. Nation-State",
+    zhTerm: "民族與民族國家",
+    enDef: "A 'nation' is a human community sharing a collective identity, history, and sense of belonging. A 'nation-state' is an ideal type in which a sovereign state's territorial boundaries correspond closely to a single national community.",
+    zhDef: "「民族」（Nation）是共享集體認同、歷史與歸屬感的人群共同體；「民族國家」（Nation-state）則是一種理想類型，指主權國家的領土邊界與單一民族共同體大致吻合。"
+  },
+  {
+    id: 50, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "Globalisation & Its Four Dimensions",
+    zhTerm: "全球化及其四個維度",
+    enDef: "The widening, deepening, and accelerating interconnectedness of societies across borders across four interacting dimensions: Economic (trade/finance), Technological (data/platforms), Social & Cultural (mobility/media), and Political (rules/IOs/campaigns).",
+    zhDef: "社會跨國界相互聯繫的擴大、深化與加速，涵蓋四個相互交織的維度：經濟（貿易與金融）、科技（數據與平台）、社會文化（人口流動與媒體）以及政治（規則、國際組織與跨國運動）。"
+  },
+  {
+    id: 51, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "Interdependence & Asymmetric Vulnerability",
+    zhTerm: "相互依存與不對稱脆弱性",
+    enDef: "Interdependence means states and actors affect one another through cross-border ties. Because dependence is rarely equal, asymmetric vulnerability arises when one side faces far higher costs or fewer alternatives if the relationship is disrupted.",
+    zhDef: "「相互依存」指國家與行為體透過跨境聯繫互相影響。由於依賴程度往往不均等，當關係中斷時承受更高代價或缺乏替代選項的一方，便面臨「不對稱脆弱性」。"
+  },
+  {
+    id: 52, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "Sovereignty: Legal Authority, Policy Autonomy & Effective Capacity",
+    zhTerm: "主權：法律權威、政策自主與有效能力",
+    enDef: "Sovereignty claims supreme internal authority and external independence, but must be analysed across three distinct questions: (1) Legal authority (right to govern), (2) Policy autonomy (freedom to choose policies), and (3) Effective capacity (ability to achieve results).",
+    zhDef: "主權宣稱對內最高權威與對外獨立，但須從三個層面區分檢視：(1) 法律權威（管治的法定權利）、(2) 政策自主（自由選擇政策的空間）、(3) 有效能力（實際達成目標的能力）。"
+  },
+  {
+    id: 53, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "Global Governance vs. Global Government",
+    zhTerm: "全球治理與世界政府",
+    enDef: "Global government would mean a single sovereign world authority. Global governance refers to the decentralised arrangements—treaties, IGOs, technical standards, states, firms, and NGOs—managing transnational issues without a world state.",
+    zhDef: "「世界政府」意味著凌駕各國的單一世界主權當局；「全球治理」則指在沒有世界政府的情況下，由各國、國際組織、技術標準、企業及非政府組織共同管理跨境問題的分散式安排。"
+  },
+  {
+    id: 54, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "UN Security Council Veto Power",
+    zhTerm: "聯合國安理會否決權",
+    enDef: "Under the UN Charter, substantive Security Council resolutions require at least 9 affirmative votes out of 15 members and no negative vote from any of the five permanent members (P5). A permanent member's abstention does not count as a veto.",
+    zhDef: "根據《聯合國憲章》，安理會實質性決議須獲15個理事國中至少9票贊成，且5個常任理事國（P5）均未投反對票。常任理事國投棄權票不視為行使否決權。"
+  },
+  {
+    id: 55, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "IMF Conditionality & Weighted Voting",
+    zhTerm: "國際貨幣基金組織貸款附加條件與加權投票制",
+    enDef: "Conditionality requires borrowing governments to adopt agreed economic policy reforms in exchange for IMF financial assistance. Weighted voting allocates voting power based on financial quotas, giving wealthier major shareholders greater institutional influence.",
+    zhDef: "「貸款附加條件」（Conditionality）要求受援國承諾推行約定的經濟政策改革以換取IMF財政援助；「加權投票制」（Weighted voting）則按各國出資份額分配投票權，使主要出資國擁有更大決策影響力。"
+  },
+  {
+    id: 56, moduleId: 7, moduleName: "Module 7: Global Politics, IOs & Nation-State",
+    enTerm: "Realism, Liberal Institutionalism, Constructivism & Critical Approaches",
+    zhTerm: "現實主義、自由制度主義、建構主義與批判理論",
+    enDef: "Four IR lenses: Realism (power, security, relative gains); Liberal Institutionalism (rules, interdependence, mutual gains); Constructivism (ideas, identities, norms like 'just transition'); Marxist/Critical approaches (capitalist hierarchy and unequal distribution).",
+    zhDef: "四大國際關係分析視角：「現實主義」聚焦權力、安全與國家競爭；「自由制度主義」強調規則與制度促進共同利益；「建構主義」重視觀念、認同與規範（如「公正轉型」）；「馬克思與批判途徑」揭示全球資本主義階層與不平等分配。"
+  }
+];
+
+// =========================================================================
+// APPLICATION STATE
+// =========================================================================
+let state = {
+  activeTab: 'notes',
+  showZh: true,
+  activeModuleId: 1,
+  notesSearch: '',
+  // Quiz state
+  quizTopic: 'all',
+  quizDiff: 'all',
+  reviewMissedOnly: false,
+  quizDeck: [],
+  quizIndex: 0,
+  quizAnswers: {}, // qId -> selectedOptionIndex
+  // Flashcard state
+  fcTopic: 'all',
+  fcMode: 'all',
+  fcDeck: [],
+  fcIndex: 0,
+  fcFlipped: false,
+  masteredIds: new Set()
+};
+
+// =========================================================================
+// DOM ELEMENTS & INITIALIZATION
+// =========================================================================
+const globalZhToggle = document.getElementById('globalZhToggle');
+const navTabs = document.querySelectorAll('.nav-tab');
+const sectionViews = {
+  notes: document.getElementById('view-notes'),
+  quiz: document.getElementById('view-quiz'),
+  flashcards: document.getElementById('view-flashcards')
+};
+
+function init() {
+  populateDropdowns();
+  renderModuleSidebar();
+  renderNotesContent();
+  buildQuizDeck();
+  renderQuiz();
+  buildFlashcardDeck();
+  renderFlashcard();
+  bindEvents();
+}
+
+function populateDropdowns() {
+  const quizTopicSelect = document.getElementById('quizTopicFilter');
+  const fcTopicSelect = document.getElementById('fcTopicFilter');
+
+  MODULES.forEach(m => {
+    const optQ = document.createElement('option');
+    optQ.value = m.id;
+    optQ.textContent = `${m.code}: ${m.title}`;
+    quizTopicSelect.appendChild(optQ);
+
+    const optF = document.createElement('option');
+    optF.value = m.id;
+    optF.textContent = `${m.code}: ${m.title}`;
+    fcTopicSelect.appendChild(optF);
+  });
+}
+
+function bindEvents() {
+  // Top Navigation Tabs
+  navTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      state.activeTab = target;
+      navTabs.forEach(t => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      Object.keys(sectionViews).forEach(k => {
+        sectionViews[k].classList.toggle('active', k === target);
+      });
+    });
+  });
+
+  // Global Chinese Toggle
+  globalZhToggle.addEventListener('change', (e) => {
+    state.showZh = e.target.checked;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+  });
+
+  // Quick Chinese Toggle in Flashcards
+  document.getElementById('btnQuickZh').addEventListener('click', () => {
+    state.showZh = !state.showZh;
+    globalZhToggle.checked = state.showZh;
+    document.body.classList.toggle('hide-zh', !state.showZh);
+  });
+
+  // Notes Search
+  document.getElementById('notesSearchInput').addEventListener('input', (e) => {
+    state.notesSearch = e.target.value.trim();
+    renderNotesContent();
+  });
+
+  // Quiz Filters & Buttons
+  document.getElementById('quizTopicFilter').addEventListener('change', (e) => {
+    state.quizTopic = e.target.value;
+    state.reviewMissedOnly = false;
+    document.getElementById('btnReviewMissed').classList.remove('btn-active-filter');
+    buildQuizDeck();
+    renderQuiz();
+  });
+
+  document.getElementById('quizDiffFilter').addEventListener('change', (e) => {
+    state.quizDiff = e.target.value;
+    state.reviewMissedOnly = false;
+    document.getElementById('btnReviewMissed').classList.remove('btn-active-filter');
+    buildQuizDeck();
+    renderQuiz();
+  });
+
+  document.getElementById('btnShuffleQuiz').addEventListener('click', () => {
+    shuffleArray(state.quizDeck);
+    state.quizIndex = 0;
+    renderQuiz();
+  });
+
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    state.quizAnswers = {};
+    state.reviewMissedOnly = false;
+    document.getElementById('btnReviewMissed').classList.remove('btn-active-filter');
+    buildQuizDeck();
+    updateQuizStats();
+    renderQuiz();
+  });
+
+  document.getElementById('btnReviewMissed').addEventListener('click', () => {
+    state.reviewMissedOnly = !state.reviewMissedOnly;
+    document.getElementById('btnReviewMissed').classList.toggle('btn-active-filter', state.reviewMissedOnly);
+    buildQuizDeck();
+    renderQuiz();
+  });
+
+  // Flashcard Filters
+  document.getElementById('fcTopicFilter').addEventListener('change', (e) => {
+    state.fcTopic = e.target.value;
+    buildFlashcardDeck();
+    renderFlashcard();
+  });
+
+  document.getElementById('fcModeFilter').addEventListener('change', (e) => {
+    state.fcMode = e.target.value;
+    buildFlashcardDeck();
+    renderFlashcard();
+  });
+
+  // Keyboard shortcuts for Flashcards
+  document.addEventListener('keydown', (e) => {
+    if (state.activeTab !== 'flashcards') return;
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      flipFlashcard();
+    } else if (e.code === 'ArrowRight') {
+      nextFlashcard();
+    } else if (e.code === 'ArrowLeft') {
+      prevFlashcard();
+    }
+  });
+}
+
+// =========================================================================
+// SECTION 1 LOGIC: STUDY NOTES
+// =========================================================================
+function renderModuleSidebar() {
+  const list = document.getElementById('moduleList');
+  list.innerHTML = '';
+  MODULES.forEach(mod => {
+    const btn = document.createElement('button');
+    btn.className = `module-btn ${mod.id === state.activeModuleId ? 'active' : ''}`;
+    btn.innerHTML = `
+      <span class="mod-num">${mod.code}</span>
+      <span class="mod-name">${mod.title} <span class="zh" style="display:block; font-size:0.78rem; margin-top:2px;">${mod.zhTitle}</span></span>
+    `;
+    btn.addEventListener('click', () => {
+      state.activeModuleId = mod.id;
+      state.notesSearch = '';
+      document.getElementById('notesSearchInput').value = '';
+      renderModuleSidebar();
+      renderNotesContent();
+    });
+    list.appendChild(btn);
+  });
+}
+
+function highlightText(html, query) {
+  if (!query) return html;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escaped})(?![^<]*>)`, 'gi');
+  return html.replace(regex, '<mark class="hl">$1</mark>');
+}
+
+function renderNotesContent() {
+  const container = document.getElementById('notesContent');
+  const q = state.notesSearch;
+
+  if (q.length >= 2) {
+    // Global search across all 7 modules
+    let matchedBlocks = [];
+    MODULES.forEach(mod => {
+      mod.sections.forEach(sec => {
+        const plain = (sec.heading + ' ' + sec.zhHeading + ' ' + sec.html.replace(/<[^>]+>/g, ' ')).toLowerCase();
+        if (plain.includes(q.toLowerCase())) {
+          matchedBlocks.push({ mod, sec });
+        }
+      });
+    });
+
+    if (matchedBlocks.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <h3>No matching notes found for "${escapeHtml(q)}"</h3>
+          <p>Try searching another keyword such as <em>Basic Law</em>, <em>Lijphart</em>, <em>COP31</em>, <em>MMP</em>, or <em>Ombudsman</em>.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="module-header">
+        <span class="module-tag">Search Results (${matchedBlocks.length} sections found)</span>
+        <h2>Keyword: "${escapeHtml(q)}"</h2>
+      </div>
+      ${matchedBlocks.map(({ mod, sec }) => `
+        <div class="note-block">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--primary); margin-bottom:0.25rem;">${mod.code}: ${mod.title}</div>
+          <h3>${highlightText(sec.heading, q)} <span class="zh" style="font-size:0.95rem;">(${highlightText(sec.zhHeading, q)})</span></h3>
+          ${highlightText(sec.html, q)}
+        </div>
+      `).join('')}
+    `;
+    return;
+  }
+
+  const mod = MODULES.find(m => m.id === state.activeModuleId) || MODULES[0];
+  container.innerHTML = `
+    <div class="module-header">
+      <span class="module-tag">${mod.code}</span>
+      <h2>${mod.title} <span class="zh" style="display:block; font-size:1.1rem; margin-top:4px;">${mod.zhTitle}</span></h2>
+    </div>
+    ${mod.sections.map(sec => `
+      <div class="note-block">
+        <h3>${sec.heading} <span class="zh" style="font-size:0.95rem;">(${sec.zhHeading})</span></h3>
+        ${sec.html}
+      </div>
+    `).join('')}
+  `;
+}
+
+// =========================================================================
+// SECTION 2 LOGIC: PRACTICE QUIZ
+// =========================================================================
+function buildQuizDeck() {
+  state.quizDeck = QUIZ_QUESTIONS.filter(q => {
+    const topicMatch = state.quizTopic === 'all' || String(q.moduleId) === String(state.quizTopic);
+    const diffMatch = state.quizDiff === 'all' || q.difficulty === state.quizDiff;
+    if (state.reviewMissedOnly) {
+      const userAns = state.quizAnswers[q.id];
+      return userAns !== undefined && userAns !== q.answer;
+    }
+    return topicMatch && diffMatch;
+  });
+  state.quizIndex = 0;
+  updateQuizStats();
+}
+
+function updateQuizStats() {
+  let correct = 0;
+  let attempted = 0;
+  let missed = 0;
+
+  QUIZ_QUESTIONS.forEach(q => {
+    if (state.quizAnswers[q.id] !== undefined) {
+      attempted++;
+      if (state.quizAnswers[q.id] === q.answer) {
+        correct++;
+      } else {
+        missed++;
+      }
+    }
+  });
+
+  document.getElementById('quizScore').textContent = correct;
+  document.getElementById('quizAttempted').textContent = attempted;
+  document.getElementById('missedCount').textContent = missed;
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+
+  if (state.quizDeck.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>No questions match your current filter</h3>
+        <p>${state.reviewMissedOnly ? 'You currently have no missed questions to review! Great job.' : 'Try selecting "All Topics" or "All Levels".'}</p>
+      </div>
+    `;
+    return;
+  }
+
+  const q = state.quizDeck[state.quizIndex];
+  const userAns = state.quizAnswers[q.id];
+  const isAnswered = userAns !== undefined;
+  const isCorrect = isAnswered && userAns === q.answer;
+  const letters = ['A', 'B', 'C', 'D'];
+  const diffZh = { Easy: '簡單', Medium: '中等', Hard: '困難' }[q.difficulty];
+
+  container.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-meta">
+        <span class="q-counter">Question ${state.quizIndex + 1} of ${state.quizDeck.length}</span>
+        <div class="badges">
+          <span class="topic-badge">${q.moduleName}</span>
+          <span class="diff-badge diff-${q.difficulty}">${q.difficulty} <span class="zh" style="color:inherit;">(${diffZh})</span></span>
+        </div>
+      </div>
+
+      <div class="q-text">${q.question}</div>
+
+      <div class="options-list">
+        ${q.options.map((opt, idx) => {
+          let cls = 'option-btn';
+          let badge = letters[idx];
+          if (isAnswered) {
+            if (idx === q.answer) {
+              cls += ' correct';
+              badge = '✓';
+            } else if (idx === userAns) {
+              cls += ' incorrect';
+              badge = '✗';
+            }
+          }
+          return `
+            <button class="${cls}" data-opt="${idx}" ${isAnswered ? 'disabled' : ''}>
+              <span class="opt-letter">${badge}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="explanation-card ${isAnswered ? 'show ' + (isCorrect ? 'is-correct' : 'is-wrong') : ''}">
+        <div class="exp-header">
+          ${isCorrect ? '✅ Correct! (回答正確)' : '❌ Incorrect — Correct Answer: ' + letters[q.answer]}
+        </div>
+        <div class="exp-body">
+          ${q.explanation}
+          <div class="exp-zh zh"><strong>中文解析：</strong>${q.zhExplanation}</div>
+        </div>
+      </div>
+
+      <div class="quiz-nav-footer">
+        <button class="btn" id="btnPrevQ" ${state.quizIndex === 0 ? 'disabled' : ''}>← Previous</button>
+        <span style="font-size:0.84rem; color:var(--text-muted);">Select an option to see instant feedback</span>
+        <button class="btn btn-primary" id="btnNextQ" ${state.quizIndex >= state.quizDeck.length - 1 ? 'disabled' : ''}>Next Question →</button>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const chosen = parseInt(btn.dataset.opt, 10);
+      state.quizAnswers[q.id] = chosen;
+      updateQuizStats();
+      renderQuiz();
+    });
+  });
+
+  const prevBtn = document.getElementById('btnPrevQ');
+  const nextBtn = document.getElementById('btnNextQ');
+  if (prevBtn) prevBtn.addEventListener('click', () => { if (state.quizIndex > 0) { state.quizIndex--; renderQuiz(); } });
+  if (nextBtn) nextBtn.addEventListener('click', () => { if (state.quizIndex < state.quizDeck.length - 1) { state.quizIndex++; renderQuiz(); } });
+}
+
+// =========================================================================
+// SECTION 3 LOGIC: CONCEPT FLASHCARDS
+// =========================================================================
+function buildFlashcardDeck() {
+  state.fcDeck = FLASHCARDS.filter(card => {
+    const topicMatch = state.fcTopic === 'all' || String(card.moduleId) === String(state.fcTopic);
+    const modeMatch = state.fcMode === 'all' || !state.masteredIds.has(card.id);
+    return topicMatch && modeMatch;
+  });
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  updateFlashcardStats();
+}
+
+function updateFlashcardStats() {
+  const mastered = state.masteredIds.size;
+  const total = FLASHCARDS.length;
+  document.getElementById('fcMasteredCount').textContent = mastered;
+  document.getElementById('fcReviewCount').textContent = total - mastered;
+}
+
+function renderFlashcard() {
+  const stage = document.getElementById('flashcardStage');
+
+  if (state.fcDeck.length === 0) {
+    stage.innerHTML = `
+      <div class="empty-state">
+        <h3>🎉 All cards in this filter are marked as Mastered!</h3>
+        <p>Switch "Card Mode" back to <strong>All Cards</strong> to review everything again.</p>
+      </div>
+    `;
+    return;
+  }
+
+  const card = state.fcDeck[state.fcIndex];
+  const isMastered = state.masteredIds.has(card.id);
+
+  stage.innerHTML = `
+    <div class="flashcard-scene ${state.fcFlipped ? 'is-flipped' : ''}" id="fcScene">
+      <div class="flashcard-inner">
+        <!-- FRONT -->
+        <div class="flashcard-face flashcard-front">
+          <div class="fc-card-top">
+            <span class="topic-badge">${card.moduleName}</span>
+            <span class="q-counter">Card ${state.fcIndex + 1} / ${state.fcDeck.length} ${isMastered ? '✅' : ''}</span>
+          </div>
+          <div class="fc-card-center">
+            <div class="fc-term-en">${card.enTerm}</div>
+            <div class="fc-term-zh zh">${card.zhTerm}</div>
+          </div>
+          <div class="fc-card-bottom">
+            <span>Front: Key Concept <span class="zh">(正面：重點概念)</span></span>
+            <span>Click card or press Space to flip ↻</span>
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="flashcard-face flashcard-back">
+          <div class="fc-card-top">
+            <span class="topic-badge">${card.enTerm}</span>
+            <span class="q-counter">Card ${state.fcIndex + 1} / ${state.fcDeck.length}</span>
+          </div>
+          <div class="fc-card-center">
+            <div class="fc-back-label">Definition &amp; Exam Explanation <span class="zh">(概念解釋)</span></div>
+            <div class="fc-def-en">${card.enDef}</div>
+            <div class="fc-def-zh zh"><strong>中文解釋：</strong>${card.zhDef}</div>
+          </div>
+          <div class="fc-card-bottom">
+            <span>Back: Explanation <span class="zh">(背面：詳細解釋)</span></span>
+            <span>Click card to flip back ↺</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-buttons-row">
+      <button class="btn" id="btnFcPrev">← Previous <span class="zh">(上一張)</span></button>
+      <button class="btn btn-primary" id="btnFcFlip">🔄 Flip Card <span class="zh">(翻轉)</span></button>
+      <button class="btn" id="btnFcNext">Next <span class="zh">(下一張)</span> →</button>
+      <button class="btn" id="btnFcShuffle">🔀 Shuffle <span class="zh">(洗牌)</span></button>
+      <button class="btn btn-mastered" id="btnFcMaster">✓ Mark Mastered <span class="zh">(已掌握)</span></button>
+      <button class="btn btn-review" id="btnFcReview">↺ Need Review <span class="zh">(需重溫)</span></button>
+    </div>
+  `;
+
+  document.getElementById('fcScene').addEventListener('click', flipFlashcard);
+  document.getElementById('btnFcFlip').addEventListener('click', flipFlashcard);
+  document.getElementById('btnFcPrev').addEventListener('click', prevFlashcard);
+  document.getElementById('btnFcNext').addEventListener('click', nextFlashcard);
+
+  document.getElementById('btnFcShuffle').addEventListener('click', () => {
+    shuffleArray(state.fcDeck);
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    renderFlashcard();
+  });
+
+  document.getElementById('btnFcMaster').addEventListener('click', () => {
+    state.masteredIds.add(card.id);
+    updateFlashcardStats();
+    if (state.fcMode === 'unmastered') {
+      state.fcDeck.splice(state.fcIndex, 1);
+      if (state.fcIndex >= state.fcDeck.length) state.fcIndex = Math.max(0, state.fcDeck.length - 1);
+      state.fcFlipped = false;
+      renderFlashcard();
+    } else {
+      nextFlashcard();
+    }
+  });
+
+  document.getElementById('btnFcReview').addEventListener('click', () => {
+    state.masteredIds.delete(card.id);
+    updateFlashcardStats();
+    renderFlashcard();
+  });
+}
+
+function flipFlashcard() {
+  state.fcFlipped = !state.fcFlipped;
+  const scene = document.getElementById('fcScene');
+  if (scene) scene.classList.toggle('is-flipped', state.fcFlipped);
+}
+
+function nextFlashcard() {
+  if (state.fcDeck.length === 0) return;
+  state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  if (state.fcDeck.length === 0) return;
+  state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+  state.fcFlipped = false;
+  renderFlashcard();
+}
+
+// =========================================================================
+// UTILITIES
+// =========================================================================
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+init();
+</script>
+</body>
+</html>
